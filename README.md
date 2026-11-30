@@ -1,0 +1,1 @@
+# Resilient-C2-organization-design-under-capability-loss
