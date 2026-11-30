@@ -1,0 +1,21 @@
+\begin{table}[!t]
+\caption{Organizational availability $A_O$ and expected mission completion $E[R]$ under independent platform failure at rate $p$, over every failure scenario of the 14 platform-hosting cells. \emph{Retain} keeps the deployed organization and drops the failed cells; \emph{rebuild} selects a composition on the surviving cells and certifies the organization built from it.}
+\label{tab:reliability}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Method & $p$ & $A_O$ & $E[R]$ retain & $E[R]$ rebuild \\
+\midrule
+SD & 0.01 & 1.000 & 0.902 & 0.819 \\
+SD & 0.02 & 0.999 & 0.894 & 0.815 \\
+SD & 0.05 & 0.995 & 0.869 & 0.802 \\
+SD & 0.10 & 0.980 & 0.824 & 0.774 \\
+SD & 0.20 & 0.919 & 0.730 & 0.688 \\
+SDMRE & 0.01 & 1.000 & 0.903 & 0.819 \\
+SDMRE & 0.02 & 0.999 & 0.895 & 0.815 \\
+SDMRE & 0.05 & 0.995 & 0.870 & 0.802 \\
+SDMRE & 0.10 & 0.980 & 0.827 & 0.774 \\
+SDMRE & 0.20 & 0.919 & 0.732 & 0.688 \\
+\bottomrule
+\end{tabular}
+\end{table}

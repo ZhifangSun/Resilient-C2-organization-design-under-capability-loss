@@ -1,0 +1,35 @@
+{
+  "experiment": "ab_algorithm",
+  "n_runs": 48,
+  "elapsed_s": 107.1,
+  "config": {
+    "pop": 60,
+    "gens": 120,
+    "alpha": 0.25,
+    "beta": 0.1,
+    "gamma": 0.65,
+    "theta": 0.05,
+    "eta_benefit": 0.1,
+    "eta_learn": 0.35,
+    "mu_theta": 0.02
+  },
+  "task_count": 48,
+  "generated_at": "2026-11-15T16:38:12+0800",
+  "python": "3.12.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "AMD64",
+  "cpu_count": 12,
+  "code_sha256": {
+    "__init__.py": "cd69e6e207bebe9e",
+    "baselines.py": "78fe1585477ac452",
+    "interface.py": "5a0ba850e0e3696d",
+    "model.py": "9dd2348f720caa9a",
+    "objectives.py": "832a94a46f5a7ba9",
+    "organization.py": "1be0cae1bdd74430",
+    "runner.py": "e2cb2c7b851bbb3c",
+    "scenario.py": "f75d31234573bb1b",
+    "search.py": "1c8299b5340d6542",
+    "sim.py": "ff222e3885b21c07",
+    "stats.py": "d75e13fff2ab3f9e"
+  }
+}

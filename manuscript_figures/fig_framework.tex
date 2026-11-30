@@ -1,0 +1,105 @@
+% Framework overview: static construction chain (top) and runtime loop (bottom).
+% Editable TikZ source, drawn at final size for \textwidth (18.2 cm).
+% Palette follows the manuscript: cubeBlue (structure), cubeTeal (adaptation),
+% cubeGold (disturbance), neutrals for containers.
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >={Stealth[length=1.5mm,width=1.1mm]},
+  fwStage/.style={draw=cubeBlue,fill=cubeBlue!6,rounded corners=1.2pt,line width=.5pt,
+                  align=center,inner sep=2pt},
+  fwStep/.style={draw=cubeBlue!65,fill=white,rounded corners=1pt,line width=.4pt,
+                 align=center,inner sep=1.6pt,minimum height=5.4mm,text width=30mm},
+  fwAdapt/.style={draw=cubeTeal,fill=cubeTeal!8,rounded corners=1.2pt,line width=.5pt,
+                  align=center,inner sep=1.6pt,minimum height=7.2mm,text width=21mm},
+  fwOut/.style={draw=black!45,fill=white,rounded corners=.8pt,line width=.35pt,
+                inner sep=1.4pt,font=\scriptsize,align=left,text width=34mm},
+  fwFlow/.style={->,line width=.55pt,draw=black!75},
+  fwFeed/.style={->,line width=.55pt,draw=cubeGold!90,dashed},
+  fwLab/.style={font=\scriptsize,text=black!70,align=center},
+  fwNum/.style={circle,draw=cubeBlue,fill=white,line width=.4pt,inner sep=.6pt,
+                font=\scriptsize\bfseries,text=cubeBlue}
+]
+
+% ============================== top band ==============================
+\node[font=\scriptsize\bfseries,text=cubeBlue,anchor=west] at (-0.2,5.75)
+  {Construction (static)};
+
+% (1) capability inventory: 3x3 cell grid, each cell with typed ports
+\begin{scope}[shift={(0.05,3.05)}]
+  \draw[black!30,line width=.3pt,rounded corners=1pt] (0,0) rectangle (1.72,1.72);
+  \foreach \i in {0,1,2}{%
+    \foreach \j in {0,1,2}{%
+      \draw[cubeBlue!70,fill=cubeBlue!9,line width=.3pt,rounded corners=.5pt]
+        (\i*0.55+0.06,\j*0.55+0.06) rectangle ++(0.45,0.45);
+      \draw[cubeTeal!90,line width=.5pt] (\i*0.55+0.51,\j*0.55+0.285) -- ++(0.06,0);
+      \draw[cubeGold!90,line width=.5pt] (\i*0.55+0.285,\j*0.55+0.51) -- ++(0,0.06);
+    }%
+  }
+\end{scope}
+\node[fwNum,anchor=west] at (1.82,4.86) {1};
+\node[fwLab,anchor=north,text width=24mm] at (0.91,2.98)
+  {capability inventory\\[-1pt]cells with typed ports};
+
+% (2) composition and interface feasibility
+\node[fwStage,anchor=west,text width=22mm,minimum height=13.5mm] (comp) at (2.95,3.95)
+  {\textbf{composition} $\Gamma$\\[-1pt](\emph{I}1)--(\emph{I}5)\\[-1pt]directed interfaces};
+\node[fwNum,anchor=east] at ([xshift=-0.5mm]comp.north west) {2};
+\draw[fwFlow] (1.95,3.95) -- (comp.west);
+
+% (3) generation operator: four stacked steps
+\node[fwStage,anchor=west,text width=38mm,minimum height=30mm] (gen) at (6.05,3.95) {};
+\node[fwNum,anchor=east] at ([xshift=-0.5mm]gen.north west) {3};
+\node[font=\scriptsize\bfseries,text=cubeBlue,anchor=north] at ([yshift=-0.4mm]gen.north)
+  {generation operator $\Psi$};
+\node[fwStep] (s1) at ([yshift=-4.4mm, xshift=2mm]gen.north)
+  {entities, command tree (C1--C4)};
+\node[fwStep] (s2) at ([yshift=-10.6mm, xshift=2mm]gen.north)
+  {commander assignment (C5)};
+\node[fwStep] (s3) at ([yshift=-16.8mm, xshift=2mm]gen.north)
+  {platform packing (C6)};
+\node[fwStep] (s4) at ([yshift=-23.0mm, xshift=2mm]gen.north)
+  {independent validation (C7, C8)};
+\draw[fwFlow] (comp.east) -- (gen.west);
+
+% (4) four outcomes, anchored west so they sit outside the operator box
+\node[fwOut,anchor=west] (o1) at ([yshift=10.2mm, xshift=6.4mm]gen.east) {$O$: valid organization};
+\node[fwOut,anchor=west] (o2) at ([yshift=3.4mm, xshift=6.4mm]gen.east) {$\bot_{\inf}$: proved infeasible};
+\node[fwOut,anchor=west] (o3) at ([yshift=-3.4mm, xshift=6.4mm]gen.east) {$\bot_{\mathrm{fail}}$: construction failed};
+\node[fwOut,anchor=west] (o4) at ([yshift=-10.2mm, xshift=6.4mm]gen.east) {$\bot_{\mathrm{timeout}}$: budget spent};
+\node[fwNum,anchor=west] at ([xshift=1.6mm]o1.north east) {4};
+% one output manifold: stub, vertical bus, four labelled branches
+\draw[line width=.55pt,draw=black!75] (gen.east) -- ([xshift=2.4mm]gen.east);
+\draw[line width=.55pt,draw=black!75]
+  ([yshift=-10.2mm, xshift=2.4mm]gen.east) -- ([yshift=10.2mm, xshift=2.4mm]gen.east);
+\foreach \y/\o in {10.2/o1, 3.4/o2, -3.4/o3, -10.2/o4}
+  {\draw[fwFlow] ([yshift=\y mm, xshift=2.4mm]gen.east) -- (\o.west);}
+
+% ============================ bottom band ============================
+\node[font=\scriptsize\bfseries,text=cubeTeal,anchor=west] at (-0.2,1.95)
+  {Adaptation (runtime)};
+
+\node[fwAdapt,draw=cubeGold,fill=cubeGold!10,text width=19mm] (ev) at (0.98,0.85)
+  {\textbf{disturbance}\\ event};
+\node[fwNum,draw=cubeGold,text=cubeGold,anchor=south] at (ev.north) {5};
+
+\node[fwAdapt,anchor=west] (a1) at (2.62,0.85) {\textbf{sensing}\\[-1pt]trigger};
+\node[fwAdapt,anchor=west] (a2) at (5.32,0.85) {\textbf{deconstruction}\\[-1pt]per-domain need};
+\node[fwAdapt,anchor=west] (a3) at (8.02,0.85) {\textbf{matching}\\[-1pt]feasible subset};
+\node[fwAdapt,anchor=west] (a4) at (10.72,0.85) {\textbf{reconfiguration}\\[-1pt]repair, $\Psi$};
+\node[fwAdapt,anchor=west] (a5) at (13.42,0.85) {\textbf{evaluation}\\[-1pt]outcome};
+
+\draw[fwFlow] (ev.east) -- (a1.west);
+\draw[fwFlow] (a1.east) -- (a2.west);
+\draw[fwFlow] (a2.east) -- (a3.west);
+\draw[fwFlow] (a3.east) -- (a4.west);
+\draw[fwFlow] (a4.east) -- (a5.west);
+
+% feedback along the bottom, back to sensing
+\draw[fwFeed] (a5.south) -- ++(0,-0.40) -| ([xshift=4mm]a1.south);
+\node[fwLab,anchor=north] at (9.0,-0.05)
+  {evaluation feeds the next cycle: threshold and weights};
+
+% reconfiguration writes a new composition back into the pipeline
+\draw[fwFeed] (a4.north) -- (10.9,2.28) -- (3.9,2.28) -- ([xshift=0mm]comp.south);
+
+\end{tikzpicture}

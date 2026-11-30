@@ -1,0 +1,9 @@
+Python 3.10 or newer. The simulator, the analysis and the audits use the standard
+library only; nothing below has to be installed to reproduce a table or a statistic.
+
+matplotlib>=3.7
+numpy>=1.24
+
+The two packages are needed only for manuscript_figures/vivid/make_vivid_figures.py,
+which regenerates the vector versions of Figures 5 to 9. The figure data themselves
+(results/figures/data/*.dat) and the PDFs are included, so the packages are optional.

@@ -1,0 +1,85 @@
+{
+  "experiments": {
+    "main": {
+      "runs": 120,
+      "elapsed_s": 251.9
+    },
+    "ab_representation": {
+      "runs": 34,
+      "elapsed_s": 35.6
+    },
+    "ab_mechanism": {
+      "runs": 168,
+      "elapsed_s": 402.9
+    },
+    "ab_algorithm": {
+      "runs": 48,
+      "elapsed_s": 107.1
+    },
+    "concurrent": {
+      "runs": 288,
+      "elapsed_s": 394.8
+    },
+    "robustness": {
+      "runs": 240,
+      "elapsed_s": 107.8
+    },
+    "difficulty": {
+      "runs": 72,
+      "elapsed_s": 168.9
+    },
+    "coord": {
+      "runs": 54,
+      "elapsed_s": 107.4
+    },
+    "density_legacy": {
+      "runs": 32,
+      "elapsed_s": 62.4
+    },
+    "scale2": {
+      "runs": 176,
+      "elapsed_s": 924.4
+    },
+    "scale_density": {
+      "runs": 64,
+      "elapsed_s": 127.5
+    },
+    "scale_missions": {
+      "runs": 64,
+      "elapsed_s": 68.8
+    },
+    "budget": {
+      "runs": 90,
+      "elapsed_s": 209.8
+    }
+  },
+  "config": {
+    "pop": 60,
+    "gens": 120,
+    "alpha": 0.25,
+    "beta": 0.1,
+    "gamma": 0.65,
+    "theta": 0.05,
+    "eta_benefit": 0.1,
+    "eta_learn": 0.35,
+    "mu_theta": 0.02
+  },
+  "generated_at": "2026-11-15T17:14:24+0800",
+  "python": "3.12.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "machine": "AMD64",
+  "cpu_count": 12,
+  "code_sha256": {
+    "__init__.py": "cd69e6e207bebe9e",
+    "baselines.py": "78fe1585477ac452",
+    "interface.py": "5a0ba850e0e3696d",
+    "model.py": "9dd2348f720caa9a",
+    "objectives.py": "832a94a46f5a7ba9",
+    "organization.py": "1be0cae1bdd74430",
+    "runner.py": "e2cb2c7b851bbb3c",
+    "scenario.py": "f75d31234573bb1b",
+    "search.py": "1c8299b5340d6542",
+    "sim.py": "ff222e3885b21c07",
+    "stats.py": "d75e13fff2ab3f9e"
+  }
+}

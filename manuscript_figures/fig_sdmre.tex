@@ -1,0 +1,52 @@
+% Adaptation cycle of SDMRE: same drawing language as the framework overview
+% (thin strokes, scriptsize labels, numbered badges, one dashed feedback rail).
+% Editable TikZ source, drawn at final size for \textwidth.
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >={Stealth[length=1.5mm,width=1.1mm]},
+  swStage/.style={draw=cubeTeal,fill=cubeTeal!8,rounded corners=1.2pt,line width=.5pt,
+                  align=center,inner sep=2pt,text width=27mm,minimum height=15mm},
+  swNum/.style={circle,draw=cubeTeal,fill=white,line width=.4pt,inner sep=.6pt,
+                font=\scriptsize\bfseries,text=cubeTeal},
+  swFlow/.style={->,line width=.55pt,draw=black!75},
+  swFeed/.style={->,line width=.55pt,draw=cubeGold!90,dashed},
+  swLab/.style={font=\scriptsize,text=black!70,align=center},
+  swTag/.style={draw=cubeGold!80,fill=cubeGold!8,rounded corners=1pt,line width=.45pt,
+                align=center,inner sep=2pt,font=\scriptsize,text width=30mm}
+]
+
+% ------------------------------------------------------------------ five stages
+\node[swStage] (s1) at (0,0)    {\textbf{sensing}\\[-1pt]shortfall exceeds $\theta$};
+\node[swNum,anchor=south east] at (s1.north west) {1};
+
+\node[swStage] (s2) at (3.5,0)  {\textbf{deconstruction}\\[-1pt]per-domain requirement};
+\node[swNum,anchor=south east] at (s2.north west) {2};
+
+\node[swStage] (s3) at (7.0,0)  {\textbf{matching}\\[-1pt]cells within the budget};
+\node[swNum,anchor=south east] at (s3.north west) {3};
+
+\node[swStage] (s4) at (10.5,0) {\textbf{reconfiguration}\\[-1pt]rebuild by $\Psi$};
+\node[swNum,anchor=south east] at (s4.north west) {4};
+
+\node[swStage] (s5) at (14.0,0) {\textbf{evaluation}\\[-1pt]completion and cost};
+\node[swNum,anchor=south east] at (s5.north west) {5};
+
+\draw[swFlow] (s1) -- (s2);
+\draw[swFlow] (s2) -- (s3);
+\draw[swFlow] (s3) -- (s4);
+\draw[swFlow] (s4) -- (s5);
+
+% --------------------------------------------------------------- feedback rail
+\draw[swFeed] (s5.south) -- ++(0,-0.85) -| ([xshift=6mm]s1.south);
+\node[swLab,anchor=north] at ([yshift=-0.80cm]s3.south)
+  {threshold $\theta$ and domain weights $\beta$ are updated from the outcome};
+
+% ------------------------------------------------- what the cycle leaves alone
+\node[swTag,anchor=east] (learn) at ([xshift=13.5mm,yshift=-0.80cm]s5.south)
+  {capability learning: specified, not exercised here};
+
+% -------------------------------------------------------------------- top note
+\node[swLab,anchor=south] at ([yshift=0.30cm]s3.north)
+  {one injected event, one cycle};
+
+\end{tikzpicture}

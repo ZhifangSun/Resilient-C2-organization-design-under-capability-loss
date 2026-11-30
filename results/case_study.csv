@@ -1,0 +1,5 @@
+stage,t,event,entities,depth,span,cells,command_edges,redundancy,mean_info_latency_ms,cross_platform_share,valid
+0,0.0,initial,15,3,5,39,14,0.9524,88.57,0.5333,True
+1,21.0,priority,15,3,5,39,14,0.9524,88.57,0.5333,True
+2,47.2,platform_fail,15,3,5,41,14,0.9881,70.71,0.6,True
+3,73.3,new_mission,15,3,5,41,14,0.9881,70.71,0.6,True
