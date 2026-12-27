@@ -1,0 +1,80 @@
+# Standalone recent-method baselines (no proposed-system machinery)
+
+This is the protocol used for Table 8 after the objection that the earlier
+common-engine comparison gave external methods the proposed system's repair,
+validator and generation machinery. The earlier protocol is documented in
+`recent_method_baselines.md` and kept only as a common-engine objective ablation.
+
+## Principle
+
+Only the scenario, the inventory, the missions/events and the *post-hoc* scoring
+are shared. The external method's search does not call:
+
+- the proposed repair operator (`Problem.repair`),
+- demand-guided initialisation (`demand_guided_seed`),
+- the Ψ generator (`organization.generate`) inside its loop, or
+- the validator (`organization.validate`) inside its loop.
+
+The returned composition mask is evaluated once after the search by the same Ψ,
+validator and assessment as every other method. No seed-specific parameter was
+chosen with the result.
+
+## PGQ (standalone PGQNSGA-II model)
+
+- Source: X. Wang and Y. Cao, Aerospace 11(12):1003, 2024, doi:10.3390/aerospace11121003 (open access).
+- Source model: three objectives (overall effectiveness, command-and-control
+  performance, execution performance); mission/payload constraints; population
+  50, 200 generations, crossover 0.9, mutation 0.1, θmax=0.05π, θmin=0.01π.
+- Implementation: three objectives = priority-weighted effectiveness
+  (`Problem.evaluate(mask).eff`) and the min-over-domain coordination/execution
+  coverage (`Evaluation.coverage[1], coverage[2]`); feasibility = the problem's
+  interface/capacity/coverage violations (`Evaluation.violations`), handled by
+  constraint-domination; random uniform initialisation; standard NSGA-II
+  rank/crowding, crossover and bit-flip mutation.
+- Not transported: the quantum chromosome (amplitudes on the MAV/UAV relation
+  matrices RE1/RE2) and the preference-guided quantum gate; those variables have
+  no counterpart in a capability-cell composition mask. The search is therefore
+  a classical NSGA-II over the published objective model and parameters.
+- Search budget: 50 × 200 = 10,000 evaluations per solve; four stages = 40,200
+  per run.
+- 30 paired seeds: completion 0.873 (proposed 0.891); paired difference +0.018
+  (95% CI [0.012, 0.024], p_Holm = 8.2e-6, d_z = 1.03); validity 97.8% (28/30
+  runs valid at every stage); wall clock 24.9 s (proposed 38.4 s).
+
+## ALCARO (abstract-level reconstruction — indicative only)
+
+- Source: J.-w. Wang, Q. Zhang, C.-s. Pan, J. Supercomputing 81:330, 2025,
+  doi:10.1007/s11227-024-06768-5. The full text is not open access; only the
+  abstract was available (no objective formulas, weights or parameter values).
+- Reconstruction: mission matching = effectiveness; collaborative connection
+  degree = cross-platform share; invulnerability = structural redundancy (all
+  read from the shared evaluation after generating the organization); equal
+  weights; ARO-style search with adaptive inertia weight, Levy flight and
+  chaotic opposite-based learning (20 rabbits, 120 iterations = 2400 evaluations
+  per solve, 9680 per run), random initialisation; no repair/validator in the
+  search.
+- 30 paired seeds: completion 0.781 (proposed 0.891); validity 33.3% — after the
+  platform loss the composition violates platform capacity in every seed; wall
+  clock 160.9 s.
+- Because the weights and operator details are assumptions, this row is
+  **indicative only** and is labelled so in the paper; it is not a reproduction
+  of the published ALCARO method.
+
+## Files
+
+- `c2sim/standalone_baselines.py`: `PGQStandalone`, `ALCAROStandalone`.
+- `c2sim/runner.py`: registers `PGQo`, `ALCAROo`.
+- `scripts/run_standalone_pgq.py`, `scripts/run_standalone_alcaro.py`.
+- `results/raw/standalone_PGQo.csv`, `results/raw/standalone_ALCAROo.csv`.
+- `scripts/build_external_table.py`: reads `external_ND`, `external_PM`,
+  `standalone_PGQo`, `standalone_ALCAROo`.
+
+## What is not claimed
+
+This is still a *re-implementation*, not the authors' code. For PGQ the
+objective model and published parameter settings are implemented, but the
+quantum/preference operator is not; for ALCARO only an abstract-level
+reconstruction was possible. Neither row should be read as the original
+authors' reported performance. ND and PM remain literature-derived objective
+models evaluated inside the common engine (see `recent_method_baselines.md`),
+not original-method reproductions either.

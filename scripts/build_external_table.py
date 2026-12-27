@@ -1,12 +1,15 @@
-"""Build the external-baseline comparison table (A2C2-line and recent models).
+"""Build the external-comparison table (A2C2-line and recent methods).
 
-Methods
--------
-ND, PM   the two A2C2-line external baselines (original table);
-PGQ      PGQNSGA-II architecture model, re-implemented (Wang & Cao 2024);
-ALCARO   mission-driven C2-architecture model, re-implemented (Wang et al. 2025).
+Rows
+----
+ND, PM       literature-derived objective models in the common engine (not
+             original-method reproductions);
+PGQ          standalone re-implementation of the PGQNSGA-II model (published
+             objectives and parameter settings; no proposed-system repair,
+             demand-guided initialisation, generator or validator in the search);
+ALCARO       abstract-level reconstruction (full text not open access).
 
-All four are paired with the proposed system on seeds 0--29 of the base
+All are paired with the proposed system on seeds 0--29 of the base
 (public-data-grounded carrier-strike-group) scenario.  Holm adjustment is over
 the four comparisons against the proposal.
 """
@@ -24,15 +27,17 @@ from c2sim import stats      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = list(range(30))
-METHODS = ["ND", "PM", "PGQ", "ALCARO"]
+FILES = {"ND": "external_ND", "PM": "external_PM",
+         "PGQ": "standalone_PGQo", "ALCARO": "standalone_ALCAROo"}
+METHODS = list(FILES)
 
 
 def load(name: str) -> dict:
-    rows = list(csv.DictReader((ROOT / "results" / "raw" / name).open(encoding="utf-8")))
+    rows = list(csv.DictReader((ROOT / "results" / "raw" / f"{name}.csv").open(encoding="utf-8")))
     return {int(r["seed"]): r for r in rows}
 
 
-by = {m: load(f"external_{m}.csv") for m in METHODS}
+by = {m: load(f) for m, f in FILES.items()}
 main = list(csv.DictReader((ROOT / "results" / "raw" / "main.csv").open(encoding="utf-8")))
 by["Proposed"] = {int(r["seed"]): r for r in main if r["method"] == "SDMRE"}
 by["Static"] = {int(r["seed"]): r for r in main if r["method"] == "SD"}
@@ -59,7 +64,7 @@ for m in METHODS:
 
 lines = [
     r"\begin{table}[!htbp]",
-    r"\caption{Comparison with four external design methods on the same public-data-grounded scenario, inventory and paired seeds (30 seeds); $\Delta$ is against the proposed system. ND: normative design; PM: measurement-driven design; PGQ: the PGQNSGA-II model \cite{wang2024pgqnsga2}; ALCARO: the mission-driven C2 architecture model \cite{wang2025alcaro}; the last two are re-implemented on the cell representation (Section~\ref{sec:res-external}). All four share the inference engine and validator, so every returned organization is certified.}",
+    r"\caption{External-method comparison on the same public-data-grounded scenario, inventory and paired seeds (30 seeds); $\Delta$ is against the proposal. ND: normative design; PM: measurement-driven design (common-engine objective models); PGQ: standalone PGQNSGA-II model; ALCARO: abstract-level reconstruction (full text unavailable). Outputs are scored post hoc with the same $\Psi$/validator/assessment.}",
     r"\label{tab:external}",
     r"\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.10}",
     r"\begin{tabular}{@{}lcccc@{}}",

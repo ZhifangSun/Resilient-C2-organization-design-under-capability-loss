@@ -19,6 +19,7 @@ c2sim/                  the simulator (standard library only)
   baselines.py          static design, rule-based adaptation, robust design, SDMRE
   external_baselines.py Levchuk-style normative design (ND), Peng-style measurement (PM)
   recent_baselines.py   re-implemented recent models: PGQ (PGQNSGA-II), ALCARO
+  standalone_baselines.py standalone PGQNSGA-II model; abstract-level ALCARO reconstruction
   reliability.py        failure-scenario enumeration, organizational availability
   stats.py              paired t, bootstrap interval, Cohen's d_z, Holm correction
   runner.py             task definition, single run, batch runner
@@ -103,18 +104,23 @@ The three experiments added in revision are driven separately:
 python scripts/run_reliability.py                   # Table 27, Figure 8 (about 8 min)
 python scripts/run_external.py ND                   # Levchuk-style baseline, 30 seeds (1 min)
 python scripts/run_pm_slice.py 0 30                 # Peng-style baseline, 30 seeds (15 min)
-python scripts/build_external_table.py              # external table from ND, PM, PGQ, ALCARO CSVs
-python scripts/run_recent_external.py              # PGQ and ALCARO, 30 seeds each (about 20 min on 8 workers)
+python scripts/build_external_table.py              # external table from ND, PM and standalone PGQ/ALCARO
+python scripts/run_standalone_pgq.py                # standalone PGQNSGA-II, 30 seeds (about 2 min on 8 workers)
+python scripts/run_standalone_alcaro.py             # abstract-level ALCARO reconstruction, 30 seeds
+python scripts/run_recent_external.py              # superseded common-engine objective ablation
 python scripts/make_main_tables_300.py              # Tables 13 and 14 from main300.csv
 python scripts/analyze_300.py                       # the 300-seed comparison, same records
 ```
 
 The external comparison (ND, PM, PGQ, ALCARO) is run on the thirty seeds that the first
-version of the main comparison used, because the measurement-driven baseline costs about
-thirty seconds per run; the manuscript states this sample explicitly. PGQ and ALCARO are
-model-level re-implementations of recent public architecture-optimisation models; see
-reference_data/recent_method_baselines.md for the mapping and caveats. The scenario's
-public-data grounding is documented in reference_data/public_data_grounding.md.
+version of the main comparison used. In the version used for Table 8, PGQ is a standalone
+re-implementation of the PGQNSGA-II objective model and published parameters (no proposed
+system's repair, demand-guided initialisation, generator or validator inside its search),
+and ALCARO is an abstract-level reconstruction because its full text is not open access.
+ND and PM are literature-derived objective models evaluated inside the common engine (not
+original-method reproductions). See reference_data/standalone_method_baselines.md and
+reference_data/recent_method_baselines.md (the superseded common-engine ablation). The
+scenario's public-data grounding is documented in reference_data/public_data_grounding.md.
 
 ## Data dictionary
 

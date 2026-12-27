@@ -58,9 +58,36 @@ def main() -> int:
     import csv as _csv
     extra_files = [ROOT / "results" / "case_study.csv",
                    ROOT / "results" / "reliability.csv",
-                   ROOT / "results" / "case_organization.csv"]
+                   ROOT / "results" / "case_organization.csv",
+                   ROOT / "results" / "emergency_case.csv"]
     extra_files += sorted((ROOT / "results" / "raw").glob("external_*.csv"))
+    extra_files += sorted((ROOT / "results" / "raw").glob("standalone_*.csv"))
     extra_files += sorted((ROOT / "results" / "raw").glob("main300.csv"))
+    # aggregate validity percentages quoted as per-cent values in the text
+    try:
+        with (ROOT / "results" / "raw" / "main300.csv").open(encoding="utf-8") as _fh:
+            _rows = list(_csv.DictReader(_fh))
+        for _m in {r["method"] for r in _rows}:
+            _vals = [float(r["validity_rate"]) for r in _rows if r["method"] == _m]
+            if _vals:
+                _mean = sum(_vals) / len(_vals)
+                known.add(f"{100 * _mean:.1f}")
+                known.add(f"{100 * (1 - _mean):.1f}")
+    except Exception:
+        pass
+    try:
+        for _path in extra_files:
+            if not _path.name.startswith(("external_", "standalone_")):
+                continue
+            with _path.open(encoding="utf-8") as _fh:
+                _rows = list(_csv.DictReader(_fh))
+            _vals = [float(r["validity_rate"]) for r in _rows]
+            if _vals:
+                _mean = sum(_vals) / len(_vals)
+                known.add(f"{100 * _mean:.1f}")
+                known.add(f"{100 * (1 - _mean):.1f}")
+    except Exception:
+        pass
     dz_path = ROOT / "results" / "replicated_dz.json"
     if dz_path.exists():
         for v in json.loads(dz_path.read_text(encoding="utf-8")).values():

@@ -1,5 +1,5 @@
 \begin{table}[!htbp]
-\caption{Comparison with four external design methods on the same public-data-grounded scenario, inventory and paired seeds (30 seeds); $\Delta$ is against the proposed system. ND: normative design; PM: measurement-driven design; PGQ: the PGQNSGA-II model \cite{wang2024pgqnsga2}; ALCARO: the mission-driven C2 architecture model \cite{wang2025alcaro}; the last two are re-implemented on the cell representation (Section~\ref{sec:res-external}). All four share the inference engine and validator, so every returned organization is certified.}
+\caption{External-method comparison on the same public-data-grounded scenario, inventory and paired seeds (30 seeds); $\Delta$ is against the proposal. ND: normative design; PM: measurement-driven design (common-engine objective models); PGQ: standalone PGQNSGA-II model; ALCARO: abstract-level reconstruction (full text unavailable). Outputs are scored post hoc with the same $\Psi$/validator/assessment.}
 \label{tab:external}
 \centering\scriptsize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.10}
 \begin{tabular}{@{}lcccc@{}}
@@ -8,8 +8,8 @@ Method & Completion & $\Delta$ vs proposal & 95\% CI & $p_{\mathrm{Holm}}$ \\
 \midrule
 ND & 0.845 & +0.045 & [+0.039, +0.052] & 1.4e-13 \\
 PM & 0.893 & -0.003 & [-0.005, -0.001] & 0.0052 \\
-PGQ & 0.895 & -0.004 & [-0.006, -0.003] & 0.00018 \\
-ALCARO & 0.820 & +0.070 & [+0.062, +0.079] & 2.4e-15 \\
+PGQ & 0.873 & +0.018 & [+0.012, +0.024] & 8.2e-06 \\
+ALCARO & 0.781 & +0.110 & [+0.104, +0.115] & 2.9e-26 \\
 \midrule
 Proposed & 0.891 & --- & --- & --- \\
 Static & 0.793 & --- & --- & --- \\

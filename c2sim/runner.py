@@ -85,6 +85,12 @@ def make_method(name: str, cfg: Config, seed: int, flags: Optional[dict] = None)
     if name == "ALCARO":
         from .recent_baselines import ALCARO
         return ALCARO(cfg, seed=seed)
+    if name == "PGQo":
+        from .standalone_baselines import PGQStandalone
+        return PGQStandalone(cfg, seed=seed)
+    if name == "ALCAROo":
+        from .standalone_baselines import ALCAROStandalone
+        return ALCAROStandalone(cfg, seed=seed)
     if name == "SDMRE":
         return SDMRE(cfg, seed=seed,
                      use_feedback=bool(f.get("feedback", True)),

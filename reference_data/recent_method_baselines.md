@@ -1,4 +1,10 @@
-# Recent-method external baselines (re-implemented models)
+# Recent-method external baselines — first (common-engine) protocol — SUPERSEDED
+
+> **Superseded for Table 8.** After the objection that sharing the proposed
+> system's repair, validator and generation machinery gave the external methods
+> the proposal's advantages, the comparison was re-run standalone; see
+> `standalone_method_baselines.md`. This file is kept as the record of the
+> earlier common-engine objective-model comparison only.
 
 Two recent public C2-architecture-optimisation models are added to the external
 comparison as `PGQ` and `ALCARO`. They are re-implementations of the **published
