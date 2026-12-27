@@ -1,4 +1,4 @@
-# Standalone recent-method baseline (no proposed-system machinery)
+# Standalone recent-method baselines (no proposed-system machinery in search)
 
 This is the protocol used for Table 8 after the objection that the earlier
 common-engine comparison gave external methods the proposed system's repair,
@@ -7,19 +7,26 @@ validator and generation machinery. The earlier protocol is documented in
 
 ## Principle
 
-Only the scenario, the inventory, the missions/events and the *post-hoc* scoring
-are shared. The external method's search does not call:
+Only the scenario, the inventory, the missions/events, the shared organization
+evaluation model and the *post-hoc* scoring are shared. The external methods'
+searches do **not** call:
 
 - the proposed repair operator (`Problem.repair`),
-- demand-guided initialisation (`demand_guided_seed`),
-- the Ψ generator (`organization.generate`) inside its loop, or
-- the validator (`organization.validate`) inside its loop.
+- demand-guided initialisation (`demand_guided_seed`), or
+- a validator to make a candidate feasible before scoring it.
 
-The returned composition mask is evaluated once after the search by the same Ψ,
-validator and assessment as every other method. No seed-specific parameter was
-chosen with the result.
+Both start from a random population. PGQ is guided only by the problem's
+coverage/feasibility evaluation (`Problem.evaluate`). ALCARO additionally uses
+two organization-level criteria (collaborative connection degree, invulnerability)
+that are evaluated with the shared Ψ/validator; this is permitted explicitly
+because those criteria are defined on an organization, not on a bare composition
+mask. That Ψ/validator call computes objective terms only; it does not repair the
+candidate or constrain the search. The final score of either method is computed
+post hoc with the same Ψ/validator/assessment as every other method.
 
-## PGQ (standalone PGQNSGA-II model) — the only numerical external baseline in Table 8
+No seed-specific parameter was chosen with the result.
+
+## PGQ (standalone PGQNSGA-II model)
 
 - Source: X. Wang and Y. Cao, Aerospace 11(12):1003, 2024, doi:10.3390/aerospace11121003 (open access).
 - Source model: three objectives (overall effectiveness, command-and-control
@@ -41,40 +48,39 @@ chosen with the result.
   (95% CI [0.012, 0.024], p_Holm = 4.1e-6, d_z = 1.03); validity 97.8% (28/30
   runs valid at every stage); wall clock 24.9 s (proposed 38.4 s).
 
-## ALCARO — excluded from the numeric comparison
+## ALCARO (abstract-level reconstruction)
 
 - Source: J.-w. Wang, Q. Zhang, C.-s. Pan, J. Supercomputing 81:330, 2025,
   doi:10.1007/s11227-024-06768-5. The full text is not open access; only the
   abstract was available (no objective formulas, weights or parameter values).
-- The abstract-level objective uses mission matching, a collaborative connection
-  degree and invulnerability. On the common composition representation the latter
-  two are organization-level quantities: computing them requires generating and
-  validating the organization, i.e. the proposed Ψ/validator. That would put the
-  proposed machinery back inside the external search.
-- For this reason ALCARO is **not** in Table 8 and no numeric ALCARO comparison is
-  reported in the paper; it is discussed as related work only. (An earlier
-  abstract-level reconstruction run, using Ψ-level collaboration and redundancy
-  terms, is kept in `results/raw/standalone_ALCAROo.csv` for the record but is
-  not part of the paper's comparison.)
-- Whether an organization-independent proxy for its criteria exists is left to
-  future work; using one would be another mapping assumption.
+- Reconstruction: mission matching = effectiveness; collaborative connection
+  degree = cross-platform share; invulnerability = structural redundancy (both
+  read from the organization produced by the shared Ψ/validator); equal weights;
+  ARO-style search with adaptive inertia weight, Levy flight and chaotic
+  opposite-based learning (20 rabbits, 120 iterations = 2400 evaluations per
+  solve, 9680 per run); random initialisation; no repair or demand-guided init.
+- 30 paired seeds: completion 0.781 (proposed 0.891); validity 33.3% — after the
+  platform loss the composition violates platform capacity in every seed; wall
+  clock 160.9 s.
+- Labelled an abstract-level reconstruction in the paper (full text unavailable).
 
 ## Files
 
-- `c2sim/standalone_baselines.py`: `PGQStandalone`, `ALCAROStandalone` (the
-  latter is the excluded exploratory reconstruction).
+- `c2sim/standalone_baselines.py`: `PGQStandalone`, `ALCAROStandalone`.
 - `c2sim/runner.py`: registers `PGQo`, `ALCAROo`.
 - `scripts/run_standalone_pgq.py`, `scripts/run_standalone_alcaro.py`.
 - `results/raw/standalone_PGQo.csv`, `results/raw/standalone_ALCAROo.csv`.
-- `scripts/build_external_table.py`: reads only `standalone_PGQo` for Table 8.
+- `scripts/build_external_table.py`: reads `standalone_PGQo` and
+  `standalone_ALCAROo` for Table 8.
 
 ## What is not claimed
 
 This is still a *re-implementation*, not the authors' code. For PGQ the
 objective model and published parameter settings are implemented, but the
-quantum/preference operator is not; the row should not be read as the original
-authors' reported performance. ND and PM are **not** included in the numerical
-comparison: our implementations of both share the proposed engine and validator,
-so under the same standalone requirement they are not eligible; they are cited as
-literature context only. Their earlier same-engine numbers remain only as an
-internal objective ablation in `recent_method_baselines.md`.
+quantum/preference operator is not; for ALCARO an abstract-level reconstruction
+was used. Neither row should be read as the original authors' reported
+performance. ND and PM are **not** included in the numerical comparison: our
+implementations of both share the proposed engine and validator, so under the
+same standard they are not eligible; they are cited as literature context only.
+Their earlier same-engine numbers remain only as an internal objective ablation
+in `recent_method_baselines.md`.
