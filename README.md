@@ -18,6 +18,7 @@ c2sim/                  the simulator (standard library only)
   sim.py                assess(), calibrate_to_target(), run_scenario()
   baselines.py          static design, rule-based adaptation, robust design, SDMRE
   external_baselines.py Levchuk-style normative design (ND), Peng-style measurement (PM)
+  recent_baselines.py   re-implemented recent models: PGQ (PGQNSGA-II), ALCARO
   reliability.py        failure-scenario enumeration, organizational availability
   stats.py              paired t, bootstrap interval, Cohen's d_z, Holm correction
   runner.py             task definition, single run, batch runner
@@ -102,14 +103,18 @@ The three experiments added in revision are driven separately:
 python scripts/run_reliability.py                   # Table 27, Figure 8 (about 8 min)
 python scripts/run_external.py ND                   # Levchuk-style baseline, 30 seeds (1 min)
 python scripts/run_pm_slice.py 0 30                 # Peng-style baseline, 30 seeds (15 min)
-python scripts/build_external_table.py              # Table 28 from the two CSVs
+python scripts/build_external_table.py              # external table from ND, PM, PGQ, ALCARO CSVs
+python scripts/run_recent_external.py              # PGQ and ALCARO, 30 seeds each (about 20 min on 8 workers)
 python scripts/make_main_tables_300.py              # Tables 13 and 14 from main300.csv
 python scripts/analyze_300.py                       # the 300-seed comparison, same records
 ```
 
-The external comparison of Table 28 is run on the thirty seeds that the first version
-of the main comparison used, because the measurement-driven baseline costs about
-thirty seconds per run; the manuscript states this sample explicitly.
+The external comparison (ND, PM, PGQ, ALCARO) is run on the thirty seeds that the first
+version of the main comparison used, because the measurement-driven baseline costs about
+thirty seconds per run; the manuscript states this sample explicitly. PGQ and ALCARO are
+model-level re-implementations of recent public architecture-optimisation models; see
+reference_data/recent_method_baselines.md for the mapping and caveats. The scenario's
+public-data grounding is documented in reference_data/public_data_grounding.md.
 
 ## Data dictionary
 

@@ -79,6 +79,12 @@ def make_method(name: str, cfg: Config, seed: int, flags: Optional[dict] = None)
     if name == "PM":
         from .external_baselines import MeasurementDesign
         return MeasurementDesign(cfg, seed=seed)
+    if name == "PGQ":
+        from .recent_baselines import PGQNSGA2
+        return PGQNSGA2(cfg, seed=seed)
+    if name == "ALCARO":
+        from .recent_baselines import ALCARO
+        return ALCARO(cfg, seed=seed)
     if name == "SDMRE":
         return SDMRE(cfg, seed=seed,
                      use_feedback=bool(f.get("feedback", True)),
