@@ -3,7 +3,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / "TIV_latex" / "figures" / "fig_reliability.tex"
+OUT = ROOT / "paper" / "figures" / "fig_reliability.tex"
 
 AXIS = r"""  width=.48\columnwidth,height=4.9cm,
   xmin=.005,xmax=.205,
@@ -25,7 +25,7 @@ __AXIS__,
   ytick={0.90,0.95,1.00},
   xlabel={failure rate $p$},ylabel={$A_O$}]
 \addplot[draw=cubeBlue,mark=*,mark size=1.6pt,line width=.9pt]
-  table[x=p,y=availability] {../c2adapt/results/figures/data/reliability_SDMRE.dat};
+  table[x=p,y=availability] {figures/data/reliability_SDMRE.dat};
 \end{axis}
 \end{tikzpicture}}\hfill
 \subfloat[Expected completion\label{fig:rel-er}]{%
@@ -38,13 +38,13 @@ __AXIS__,
   legend style={draw=none,font=\scriptsize,at={(0.02,0.02)},anchor=south west,
                 row sep=1pt,inner sep=2pt}]
 \addplot[draw=seriesSD,mark=square*,mark size=1.6pt,line width=.9pt]
-  table[x=p,y=er_retain] {../c2adapt/results/figures/data/reliability_SD.dat};
+  table[x=p,y=er_retain] {figures/data/reliability_SD.dat};
 \addlegendentry{retain, static}
 \addplot[draw=seriesSDMRE,mark=*,mark size=1.6pt,line width=.9pt]
-  table[x=p,y=er_retain] {../c2adapt/results/figures/data/reliability_SDMRE.dat};
+  table[x=p,y=er_retain] {figures/data/reliability_SDMRE.dat};
 \addlegendentry{retain, proposed}
 \addplot[draw=cubeGold,mark=triangle*,mark size=1.9pt,line width=.9pt,dashed]
-  table[x=p,y=er_rebuild] {../c2adapt/results/figures/data/reliability_SDMRE.dat};
+  table[x=p,y=er_rebuild] {figures/data/reliability_SDMRE.dat};
 \addlegendentry{rebuild}
 \end{axis}
 \end{tikzpicture}}

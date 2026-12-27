@@ -1,182 +1,164 @@
-# Artifact for "Resilient command-and-control organization design under capability loss"
+# Knowledge-based configuration of mission-critical SoS architectures under element loss
 
-This archive contains the simulator, the experiment drivers, the raw per-run records,
-the analysis code and the figure sources for the manuscript. Every number, table and
-figure in the paper is produced from the files released here; nothing is transcribed by
-hand.
+Artifact, data, and manuscript source for
 
-## Contents
+> **A knowledge-based configuration system for mission-critical system-of-systems architectures under element loss: typed capability cells and certifying inference**
+>
+> Manuscript prepared for *Expert Systems with Applications*
+
+**Authors:** Zhifang Sun, Dongsheng Yang, Lingtong Liao, Qi Liang, Tian Zhou, Junjie Ma
+
+**Corresponding author:** Dongsheng Yang, School of Public Management/Emergency Management, Jinan University, Guangzhou 510632, Guangdong, China; e-mail: ydsh_chsh@163.com
+
+The manuscript is in `paper/` (`cas-dc-sample.pdf` and LaTeX source); the submission documents (cover letter, title page, highlights, declaration of interest, ORCID information) are in `paper/submission_files/`.
+
+## Overview
+
+Reconfiguring a mission-critical system-of-systems (SoS) architecture after the loss of an element is currently a manual exercise: the capability composition is checked element by element, while the command structure, authority relation, information channels and platform assignment are assembled by hand and not re-verified as a whole. The paper treats this as a knowledge-based configuration problem.
+
+The system represents each capability as a cell with five typed port dimensions (direction, data type, protocol stack, semantic level, timing) and encodes eight structural rules (C1--C8: single root, bounded depth, bounded span, authority monotonicity, command--information consistency, platform hosting, cell coverage, link participation). Its inference engine composes cells, assigns commanders and packs platforms, and returns one of four answers: a verified architecture with a machine-checkable certificate, a proof of infeasibility with the violated rule set, a construction failure, or a bounded-time unknown. An independent validator recomputes all eight rules from the returned tuple.
+
+Key results (current manuscript):
+
+- **Main comparison (300 paired seeds):** mean completion 0.882 versus 0.861 (rule-based adaptation), 0.828 (robust design) and 0.786 (static design); every response contains a valid architecture, whereas 15.3% of robust-design responses are structurally invalid (Table 5).
+- **Mechanism attribution:** feasibility repair, not the genetic search, carries the advantage; the representation's contribution is structural (Table 6).
+- **Availability under independent platform failure:** exact enumeration gives organizational availability 0.919 when the platform failure rate reaches 0.20 (from 1.000 at 0.01) (Table 7, Figure 11).
+- **Recent-method comparison (30 paired seeds):** proposed 0.891 versus 0.873 for the standalone PGQNSGA-II model and 0.781 for an abstract-level ALCARO reconstruction (Table 8).
+- **Case study:** the architecture is rebuilt in a median of 28 s with unchanged command depth and span.
+
+## Repository layout
 
 ```
-c2sim/                  the simulator (standard library only)
-  model.py              capability cells, platforms, inventory generator
-  interface.py          directed typed port algebra, reachability
-  objectives.py         supply, packing, coverage, capacity repair
-  organization.py       generation operator, eight structural constraints, validator
-  search.py             greedy constructor, genetic search, NSGA-II
-  scenario.py           scenario and mission definitions, calibration
-  sim.py                assess(), calibrate_to_target(), run_scenario()
-  baselines.py          static design, rule-based adaptation, robust design, SDMRE
-  external_baselines.py Levchuk-style normative design (ND), Peng-style measurement (PM)
-  recent_baselines.py   re-implemented recent models: PGQ (PGQNSGA-II), ALCARO
-  standalone_baselines.py standalone PGQNSGA-II model; abstract-level ALCARO reconstruction
-  reliability.py        failure-scenario enumeration, organizational availability
-  stats.py              paired t, bootstrap interval, Cohen's d_z, Holm correction
-  runner.py             task definition, single run, batch runner
-
-scripts/                experiment drivers and analysis (see the tables below)
-tests/                  unit tests for the packing counterexample and the span control
-
-results/raw/            one CSV per experiment, one row per run
-results/summary.json    every statistic quoted in the text
-results/tables/         the LaTeX tables included by the manuscript
-results/figures/data/   the data files read by the pgfplots figures
-results/case_study.csv  the case-study indicators, per stage
-results/case_organization.csv  the entity list returned in the case study
-results/reliability.csv the availability experiment
-results/robustness_margins.json, results/replicated_dz.json  derived quantities
-results/*.manifest.json Python version, platform, CPU count and SHA-256 of each module
-
-manuscript_figures/     TikZ fragments, the vector figure PDFs and their generator
+paper/                    current ESWA manuscript and submission documents
+  cas-dc-sample.pdf/.tex   compiled 17-page manuscript and LaTeX source
+  tables_eswa/             the eight tables included in the manuscript
+  figures/                 TikZ and vector figure sources, pgfplots data
+  submission_files/        cover letter, title page, highlights, declaration, ORCID information
+c2sim/                    simulator and inference engine (Python standard library only)
+  model.py                capability cells, platforms, inventory generator
+  interface.py            directed typed port algebra, reachability
+  objectives.py           supply, packing, coverage, capacity repair
+  organization.py         generation operator Psi, C1--C8, validator
+  search.py               greedy constructor, genetic search, NSGA-II
+  scenario.py             scenario and mission definitions, calibration
+  sim.py                  assess(), calibrate_to_target(), run_scenario()
+  baselines.py            static design, rule-based adaptation, robust design, SDMRE
+  external_baselines.py   legacy ND/PM implementations (not in the paper's numeric comparison)
+  recent_baselines.py     superseded common-engine recent-method ablation
+  standalone_baselines.py PGQNSGA-II standalone model; abstract-level ALCARO reconstruction
+  reliability.py          failure-scenario enumeration, organizational availability
+  stats.py                paired t, bootstrap interval, Cohen's d_z, Holm correction
+  runner.py               task definition, single run, batch runner
+scripts/                  experiment drivers, analysis and audit scripts
+tests/                    unit tests for the packing counterexample and span control
+results/raw/              one CSV per experiment, one row per run
+results/tables/           machine-generated table fragments
+results/figures/data/     data read by the pgfplots figures
+results/summary.json      aggregate statistics quoted in the text
+results/reliability.csv   availability study
+results/case_study.csv, case_organization.csv   case-study indicators and entities
+reference_data/           public-data grounding, standalone protocol, superseded common-engine note
 ```
 
-## Environment
+## Verify the released records
 
-Python 3.10 or newer; the simulator, the analysis and the audits use the standard
-library only. No package needs to be installed to reproduce any table or statistic.
-The vector versions of Figures 5 to 9 are produced by
-`manuscript_figures/vivid/make_vivid_figures.py`, which additionally needs
-`matplotlib` and `numpy`.
+Python 3.10 or newer is sufficient for the simulator, analysis and audits (standard library only).
 
 ```bash
-python --version          # 3.10 or newer
-cd c2adapt-artifact
+python -m unittest discover -s tests
+python scripts/verify_tables.py
+python scripts/check_numbers.py       # reads paper/cas-dc-sample.tex by default
+python scripts/scan_text_quality.py   # reads paper/cas-dc-sample.tex by default
 ```
 
-## Quick start: reproduce every table from the released records
+`verify_tables.py` performs 162 cell checks against the raw records. `check_numbers.py` compares every reported decimal in the ESWA manuscript with `results/summary.json`; the current manuscript has 115 distinct decimals and 0 unmatched.
 
-This path does not run the simulator; it reads `results/raw/*.csv` and rewrites
-`results/tables/` and `results/summary.json`. It takes about ten seconds.
+Quick start on the simulator:
 
 ```bash
-python scripts/analyze.py
-python scripts/smoke_run.py     # one run, about 20 s: checks that the simulator itself works
+python scripts/smoke_run.py           # one run, about 20 s
+python scripts/analyze.py             # rebuild results/tables and results/summary.json from raw CSVs
 ```
 
-To check that the manuscript's numbers still match the records, pass the manuscript
-source to the two audits below, which compare the text with the data.
-`verify_tables.py` needs only the released records.
+## Reproducing the experiments
+
+All experiments are seeded and deterministic; a paired comparison uses the same seed across methods. The 300-seed main comparison is run in slices:
 
 ```bash
-python scripts/verify_tables.py                       # cell-by-cell check against the raw CSV
-python scripts/check_numbers.py manuscript.tex        # decimals in the text vs the records
-python scripts/scan_text_quality.py manuscript.tex    # repetition and vagueness audit
+python scripts/run_main_sweep.py SD    --chunk 50 --workers 2
+python scripts/run_main_sweep.py RBA   --chunk 50 --workers 2
+python scripts/run_main_sweep.py RD    --chunk 50 --workers 2
+python scripts/run_main_sweep.py SDMRE --chunk 50 --workers 2
+python scripts/make_main_tables_300.py   # Table 5 from main300.csv
+python scripts/analyze_300.py
 ```
 
-## Reproducing the experiments from scratch
+`run_all.py main` is the 30-seed development comparison (`results/raw/main.csv`); the 300-seed main comparison uses `run_main_sweep.py` above and writes `results/raw/main300.csv`.
 
-Each experiment is a named task in `scripts/run_all.py`. Runs are seeded and
-deterministic; the seed list is `0..N-1` per experiment, with `N` given below.
+Other experiment families:
 
 ```bash
-python scripts/run_all.py main --workers 8          # 300 seeds x 4 methods, about 1.5 h on 8 cores
-python scripts/run_all.py ab_representation ab_mechanism ab_algorithm --workers 8
-python scripts/run_all.py robustness scale budget --workers 8
+python scripts/run_all.py ab_representation ab_mechanism ab_algorithm
+python scripts/run_all.py robustness concurrent difficulty coord
+python scripts/run_all.py scale scale_density scale_missions budget density_legacy scale2
+python scripts/run_reliability.py
 ```
 
-| Experiment key | What it produces | Seeds |
-| --- | --- | --- |
-| `main` | Table 13, Table 14, Figure 5 | 300 |
-| `ab_representation` | Table 15 | 30 |
-| `ab_mechanism` | Tables 16 and 17 | 12 |
-| `ab_algorithm` | Table 18 | 6 |
-| `robustness` | Table 19, Figure 6, and the capability-loss sweep | 12 |
-| `concurrent` | Table 20 | 12 |
-| `difficulty` | Table 21 | 6 |
-| `coord` | Table 22 | 6 |
-| `scale` | Table 23, Figure 7 | 12 to 20 |
-| `density_legacy`, `scale_density`, `scale_missions` | Tables 24 and 25 | 8 to 12 |
-| `budget` | Table 26, Figure 9 | 6 |
-
-The three experiments added in revision are driven separately:
+The two recent-method baselines and the external table:
 
 ```bash
-python scripts/run_reliability.py                   # Table 27, Figure 8 (about 8 min)
-python scripts/run_external.py ND                   # Levchuk-style baseline, 30 seeds (1 min)
-python scripts/run_pm_slice.py 0 30                 # Peng-style baseline, 30 seeds (15 min)
-python scripts/build_external_table.py              # Table 8 from standalone PGQ and ALCARO runs
-python scripts/run_standalone_pgq.py                # standalone PGQNSGA-II, 30 seeds (about 2 min on 8 workers)
-python scripts/run_standalone_alcaro.py             # abstract-level ALCARO reconstruction, 30 seeds
-python scripts/run_recent_external.py              # superseded common-engine objective ablation
-python scripts/make_main_tables_300.py              # Tables 13 and 14 from main300.csv
-python scripts/analyze_300.py                       # the 300-seed comparison, same records
+python scripts/run_standalone_pgq.py       # PGQNSGA-II model, 30 seeds
+python scripts/run_standalone_alcaro.py    # abstract-level ALCARO reconstruction, 30 seeds
+python scripts/build_external_table.py     # Table 8
 ```
 
-Table 8 compares the proposed system with two recent models run standalone (PGQ and
-ALCARO), plus the proposed/static reference, on the same thirty seeds. ND and PM are NOT
-included in the numerical comparison: our implementations of both share the proposed
-engine and validator, so they are cited as literature context only. PGQ is a standalone
-re-implementation of the PGQNSGA-II objective model and published parameters (no proposed
-system's repair, demand-guided initialisation, generator or validator inside its search).
-ALCARO is an abstract-level reconstruction (full text not open access); its two
-organization-level criteria (collaborative connection degree, invulnerability) are
-evaluated with the shared Psi/validator, allowed because those criteria are defined on an
-organization, not a bare mask. See reference_data/standalone_method_baselines.md and
-reference_data/recent_method_baselines.md (the superseded common-engine ablation). The
-scenario's public-data grounding is documented in reference_data/public_data_grounding.md.
+The old common-engine comparisons (`run_external.py`, `run_pm_slice.py`, `run_recent_external.py`) are retained for transparency only. Their outputs are **not** used in the paper's numerical comparison; see `reference_data/`.
+
+The scenario is a public-data-grounded simulation: the force roster follows the baseline carrier strike group of OPNAVINST 3501.316C (one CVN, two cruisers and three destroyers, two attack submarines, one fast combat support ship, three strike-fighter squadrons, one AEW squadron, one electronic-warfare squadron, one antisubmarine squadron), and the three-level hierarchy and five demand domains follow the public A2C2 setting. Cell indicators, loads, latencies, requirement thresholds and the failure-rate sweep are calibrated scenario parameters, not operational data. The source-to-parameter mapping is in `reference_data/public_data_grounding.md` and Table 4 of the manuscript.
+
+## Table and figure map
+
+| Output | Source in `paper/` | Underlying data in `results/` |
+|---|---|---|
+| Table 1 rule base | `tables_eswa/tab_rules.tex` | `c2sim/organization.py` (C1--C8) |
+| Table 2 four answers | `tables_eswa/tab_answers.tex` | `c2sim/organization.py`, `c2sim/runner.py` |
+| Table 3 case study | `tables_eswa/tab_case.tex` | `case_study.csv`, `case_organization.csv` |
+| Table 4 public-data grounding | `tables_eswa/tab_grounding.tex` | `reference_data/public_data_grounding.md` |
+| Table 5 main comparison | `tables_eswa/tab_main.tex` | `raw/main300.csv` |
+| Table 6 ablation | `tables_eswa/tab_ablation.tex` | `raw/ab_representation.csv`, `ab_mechanism.csv`, `ab_algorithm.csv` |
+| Table 7 availability | `tables_eswa/tab_reliability.tex` | `reliability.csv` |
+| Table 8 recent-method comparison | `tables_eswa/tab_external.tex` | `raw/standalone_PGQo.csv`, `standalone_ALCAROo.csv` |
+
+Figure sources are in `paper/figures/`: Figures 1--6 and 11 are TikZ/vector fragments; Figures 7--10 are vector PDFs produced from `results/raw/*.csv` by `paper/figures/vivid/make_vivid_figures.py` (`matplotlib` and `numpy` required). See `paper/figures/README.md`.
+
+## External-method protocol
+
+Table 8 compares the proposal with **two recent models run under a common standalone protocol**. Both start from a random population and neither uses the proposed repair operator or demand-guided initialisation. PGQ is guided only by the problem's coverage and feasibility evaluation and does not use the proposed generator or validator in its search. ALCARO is an abstract-level reconstruction (its full text is not open access); its two organization-level criteria (collaborative connection degree and invulnerability) are read with the shared Psi/validator, which is permitted because those criteria are defined on an organization rather than a bare composition mask. That call scores objective terms only; it does not repair candidates. The final score of both methods is computed post hoc with the same Psi/validator/assessment. Full protocol notes are in `reference_data/standalone_method_baselines.md`.
+
+ND and PM are **not** in the numerical comparison: our implementations of both share the proposed engine and validator, so they are cited as literature context only. Their earlier same-engine numbers remain as an internal objective ablation in `reference_data/recent_method_baselines.md` and `results/raw/external_ND.csv`, `external_PM.csv`, `external_PGQ.csv`, `external_ALCARO.csv`.
 
 ## Data dictionary
 
-`results/raw/<experiment>.csv` has one row per run. The columns used by the analysis
-are:
+`results/raw/<experiment>.csv` has one row per run. The main columns are:
 
 | Column | Meaning |
-| --- | --- |
-| `method` | `SD`, `RBA`, `RD`, `SDMRE`, `ND` or `PM` |
-| `scenario`, `seed` | scenario name and the seed that generated the instance |
-| `comp0`..`comp3` | mean mission completion at the initial design and after each event |
+|---|---|
+| `method` | `SD`, `RBA`, `RD`, `SDMRE`, `PGQo`, `ALCAROo`; legacy exploratory methods (`ND`, `PM`, etc.) are also present |
+| `scenario`, `seed` | scenario name and seed that generated the instance |
+| `comp0`..`comp3` | mean completion at the initial design and after each event |
 | `completion_mean` | priority-weighted mean over the post-event stages |
 | `response_mean` | mean reconfiguration response time (simulation units) |
 | `validity_rate` | share of responses whose organization satisfies C1--C8 |
-| `structural_change_mean`, `reconfig_cost_mean` | the structural indicators of Section V |
+| `structural_change_mean`, `reconfig_cost_mean` | structural indicators |
 | `wall_s`, `compute_total` | wall-clock and in-simulation computation time |
-| `capacity_loss`, `mission_scale`, `bridge_fraction`, `n_cells` | the sweep parameters |
+| `capacity_loss`, `mission_scale`, `bridge_fraction`, `n_cells` | sweep parameters |
 
-`results/summary.json` holds the same statistics aggregated, grouped by experiment, and
-is what the text quotes. `results/*.manifest.json` records the environment in which the
-runs were produced, with a SHA-256 fingerprint of every module.
-
-## Case study
-
-```bash
-python scripts/dump_case_org.py        # writes results/case_study.csv and case_organization.csv
-python scripts/make_case_figure.py     # writes the TikZ source of Figure 4
-```
-
-## Figures
-
-| Figure | Source |
-| --- | --- |
-| 1 framework, 2 capability cube, 3 loop | TikZ in `manuscript_figures/` |
-| 4 command tree before/after | `scripts/make_case_figure.py` |
-| 5 event comparison, 6 robustness, 7 scale, 9 budget | `manuscript_figures/vivid/make_vivid_figures.py` from `results/raw/` |
-| 8 organizational availability | `scripts/make_reliability_figure.py` from `results/reliability.csv` |
+`results/summary.json` holds the aggregated statistics cited by the manuscript in the current released form. `results/*.manifest.json` records the Python version, platform, CPU count and SHA-256 fingerprints of the modules used to produce the records.
 
 ## Notes and limitations
 
-The study is a simulation. The scenario, the inventory generator and the calibration
-rule are deterministic and released, so the results are reproducible but conditional on
-them: a different platform catalogue would change the interface density and with it the
-value of the directed interface condition. The response times are modelled, not measured,
-and capability learning (loop L4) is not implemented.
-
-Two comparisons are reported as null results rather than as advantages, and the code
-that produces them is included so that they can be checked: the feedback and hysteresis
-channels do not separate at any tested level, and under capability loss no level survives
-Holm correction.
+The study is a simulation. The scenario, inventory generator and calibration rule are deterministic and released, so results are reproducible but conditional on them. Response times come from a latency model and wall-clock measurements of the Python prototype; capability learning (loop L4) is specified but not implemented. The evaluation uses one organizational family (a carrier strike group), and the certificate renderer has not been evaluated with human decision-makers. PGQ is re-implemented with a classical NSGA-II in place of the authors' quantum/preference operator; ALCARO is an abstract-level reconstruction because the full text is not open access; neither row is the original authors' implementation.
 
 ## License and contact
 
-The code is released for review and reuse with attribution. Correspondence:
-Dongsheng Yang, School of Management, Jinan University, Guangzhou 510632, China,
-yangdongsheng@jnu.edu.cn.
+The code is released for review and reuse with attribution. Correspondence: Dongsheng Yang, School of Public Management/Emergency Management, Jinan University, Guangzhou 510632, Guangdong, China; e-mail: ydsh_chsh@163.com.

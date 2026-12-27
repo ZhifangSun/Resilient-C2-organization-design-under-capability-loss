@@ -3,7 +3,7 @@
 The four panels are adapted from the recipe cards
   basic.grouped_bar  -> event comparison
   basic.line         -> robustness, scale, budget
-and read ``c2adapt/results/raw/*.csv`` directly, so the figures and the tables
+and read ``results/raw/*.csv`` directly, so the figures and the tables
 cannot disagree.
 
 Palette: the manuscript's own series colours (the paper already fixed them in
@@ -45,7 +45,10 @@ mpl.rcParams.update({
     "xtick.major.size": 2.0, "ytick.major.size": 2.0,
 })
 
-RAW = HERE.parents[2] / "c2adapt" / "results" / "raw"
+RAW_CANDIDATES = [HERE.parents[2] / "results" / "raw",
+                 HERE.parents[2] / "c2adapt" / "results" / "raw",
+                 HERE.parents[3] / "c2adapt" / "results" / "raw"]
+RAW = next((p for p in RAW_CANDIDATES if p.exists()), RAW_CANDIDATES[0])
 OUT = HERE
 
 # manuscript series colours, same as Figure 1 and the TikZ tables

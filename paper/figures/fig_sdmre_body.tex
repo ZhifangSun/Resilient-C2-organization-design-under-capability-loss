@@ -1,0 +1,13 @@
+\begin{figure*}[!htbp]
+\centering
+{\renewcommand{\scriptsize}{\fontsize{7}{8}\selectfont}\resizebox{0.93\textwidth}{!}{\input{figures/fig_sdmre.tex}}}
+\caption{The adaptation cycle of SDMRE for one event. A disturbance enters
+sensing, which fires when the measured shortfall exceeds the threshold; the
+event is deconstructed into per-domain requirements, matching selects the cells
+that fit the capacity budget, reconfiguration rebuilds the organization with the
+operator of Section~\ref{sec:inference}, and evaluation measures the outcome. The
+dashed rail is the part of the loop that changes later cycles rather than the
+current organization: the threshold and the domain weights are updated from the
+outcome, while capability learning is specified but not exercised in this
+study.}\label{fig:sdmre}
+\end{figure*}

@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\caption{Ablation summary (sequential scenario; representation rows 30 seeds, mechanism and optimiser rows 12 seeds). Completion is mean $\pm$ SD; valid is the percentage of valid responses; reconfiguration cost is the mean cost of (\ref{eq:structchange}); wall is the measured Python runtime per scenario.}\label{tab:ablation}
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Variant & Completion & Valid & Rec. cost & Wall (s) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Representation}}\\
+SD (platform-centric, static) & $0.795\!\pm\!0.019$ & 100.0 & --- & --- \\
+Cell-static (no loop) & $0.781\!\pm\!0.045$ & 100.0 & --- & --- \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Mechanism}}\\
+SDMRE & $0.885\!\pm\!0.014$ & 100.0 & 0.09 & 34.5 \\
+\quad w/o feasibility repair & $0.821\!\pm\!0.046$ & 100.0 & 0.24 & --- \\
+\quad w/o feasible initialisation & $0.882\!\pm\!0.022$ & 100.0 & 0.15 & --- \\
+\quad legacy interface model & $0.874\!\pm\!0.014$ & 100.0 & 0.09 & --- \\
+\quad w/o warm start & $0.884\!\pm\!0.016$ & 100.0 & 0.11 & --- \\
+\quad w/o feedback or hysteresis & $0.885\!\pm\!0.014$ & 100.0 & 0.09 & --- \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Optimiser}}\\
+SDMRE & $0.885\!\pm\!0.014$ & 100.0 & --- & 34.5 \\
+NSGA-II & $0.884\!\pm\!0.015$ & 100.0 & --- & 34.3 \\
+Standard GA & $0.846\!\pm\!0.023$ & 100.0 & --- & 15.9 \\
+Greedy constructor & $0.873\!\pm\!0.022$ & 100.0 & --- & 0.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

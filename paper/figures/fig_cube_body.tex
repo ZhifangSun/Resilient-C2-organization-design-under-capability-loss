@@ -1,0 +1,55 @@
+\begin{figure*}[!htbp]
+\centering
+\subfloat[(a) Three classification axes\label{fig:cube-axes}]{%
+\begin{tikzpicture}[x={(.98cm,0cm)},y={(.43cm,.25cm)},z={(0cm,.87cm)},
+    font=\footnotesize,line join=round,line cap=round]
+\path[use as bounding box] (-1.1,-.2,-.8) rectangle (6.7,0,5.0);
+% The three visible faces are classification guides, not measured values.
+\fill[cubeBlue!8] (0,0,0)--(3,0,0)--(3,0,3)--(0,0,3)--cycle;
+\fill[cubeTeal!9] (3,0,0)--(3,3,0)--(3,3,3)--(3,0,3)--cycle;
+\fill[cubeBlue!4] (0,0,3)--(3,0,3)--(3,3,3)--(0,3,3)--cycle;
+\foreach \k in {1,2} {
+  \draw[black!30,line width=.4pt] (\k,0,0)--(\k,0,3)--(\k,3,3);
+  \draw[black!30,line width=.4pt] (0,0,\k)--(3,0,\k)--(3,3,\k);
+  \draw[black!30,line width=.4pt] (3,\k,0)--(3,\k,3)--(0,\k,3);
+}
+\draw[black!65,line width=.65pt] (0,0,0)--(3,0,0)--(3,3,0)--(3,3,3)--(0,3,3)--(0,0,3)--cycle;
+\draw[black!65,line width=.65pt] (3,0,0)--(3,0,3)--(0,0,3);
+\draw[black!65,line width=.65pt] (3,0,3)--(3,3,3);
+% One illustrative entry, without assigning a numerical performance value.
+\filldraw[fill=cubeGold!28,draw=cubeGold,line width=1pt]
+  (1,0,1)--(2,0,1)--(2,0,2)--(1,0,2)--cycle;
+\node[font=\scriptsize,text=black!85] at (1.5,0,1.5) {$c_{ijk}$};
+\foreach \x/\t in {.5/D,1.5/C,2.5/E}
+  \node at (\x,0,-.27) {$\t$};
+\node[align=center] at (1.5,0,-.72) {Functional type $\mathcal{T}$};
+\draw[-{Stealth[length=1.5mm]},black!65] (-.38,0,0)--(-.38,0,3.5);
+\node[rotate=90] at (-.85,0,1.75) {Performance level $\mathcal{L}$};
+\draw[-{Stealth[length=1.5mm]},black!65] (3.25,0,0)--(3.25,3.7,0);
+\node[align=left,anchor=west,font=\scriptsize] at (3.5,3.05,.6)
+  {Composability\\group $\mathcal{G}$};
+\node[font=\scriptsize,text=black!65] at (2.2,0,4.65)
+  {Schematic classification; counts may vary};
+\end{tikzpicture}}\hfill
+\subfloat[(b) Attributes of a capability cell\label{fig:cell-description}]{%
+\begin{tikzpicture}[font=\footnotesize,
+    field/.style={draw=black!18,line width=.4pt,minimum height=7.5mm,
+      text width=6.35cm,align=left,inner xsep=3mm}]
+\path[use as bounding box] (-.2,-.7) rectangle (7.2,4.35);
+\node[draw=cubeBlue,fill=cubeBlue,text=white,minimum height=9mm,
+      text width=6.35cm,align=center,inner xsep=3mm] (head) at (3.5,3.65)
+  {$c=(id,\tau,\mathbf{p},\iota,\kappa)$};
+\node[field,fill=black!2,below=0pt of head] (id)
+  {$id$\quad Unique identifier};
+\node[field,fill=cubeBlue!7,below=0pt of id] (type)
+  {$\tau$\quad Functional type: decision, coordination, execution};
+\node[field,fill=black!2,below=0pt of type] (perf)
+  {$\mathbf{p}$\quad Normalized performance indicators};
+\node[field,fill=cubeTeal!7,below=0pt of perf] (inter)
+  {$\iota$\quad Input/output, protocol, and timing specifications};
+\node[field,fill=black!2,below=0pt of inter] (know)
+  {$\kappa$\quad Applicability, resource, and coordination constraints};
+\end{tikzpicture}}
+\caption{Capability cube representation. (a) Functional type, performance level, and composability group index the available cells. The highlighted entry is illustrative. (b) Each cell retains the five attributes in Definition~1. The schematic grid illustrates the indexing of capability cells.}
+\label{fig:cube-representation}
+\end{figure*}

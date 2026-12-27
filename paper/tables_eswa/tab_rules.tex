@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\caption{The structural rule base C1--C8: the operational form of Definition~7. Evidence strings are examples of the validator's report vocabulary; the stage column gives the part of the inference engine that enforces the rule.}\label{tab:rules}
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{.028\textwidth}L{.185\textwidth}L{.345\textwidth}L{.285\textwidth}L{.085\textwidth}@{}}
+\toprule
+ID & Rule & Formal condition & Evidence recorded on failure & Stage\\
+\midrule
+C1 & Single root and commanding authority & $T$ has one root $r$; every $v\in E\setminus\{r\}$ has one predecessor; $\kappa(r)\in D_{\mathrm{auth}}$ & \texttt{orphan: v has 0 parents}; \texttt{root is not an authority cell} & construct\\
+C2 & Acyclic and depth bounded & $|T|=|E|-1$; every entity reachable from $r$; $\mathrm{dist}_T(r,v)\le h_{\max}=3$ & \texttt{cycle at v}; \texttt{depth 4 > h\_max 3 at v} & construct\\
+C3 & Bounded span & $\deg^{+}(v)\le k_{\max}=5$ for every $v\in E$ & \texttt{span 6 > k\_max 5 at v} & construct\\
+C4 & Authority monotonicity & $(u,v)\in T\Rightarrow \ell(u)>\ell(v)$ & \texttt{authority: l(u)=l(v)=2 on (u,v)} & construct\\
+C5 & Command--information consistency & $\kappa$ defined on joint and functional entities; for $(u,v)\in T$ with $\ell(v)\ge2$, a path $\kappa(u)\rightsquigarrow\kappa(v)$ of latency $\lambda_{uv}$ & \texttt{reach: kappa(u) cannot reach kappa(v) in time} & assign\\
+C6 & Platform capacity & $\sum_{c:\Pi(c)=p}\mathrm{load}(c)\le\mathrm{cap}(p)$; non-deployable cells satisfy $\Pi(c)=\mathrm{host}(c)$ & \texttt{hosting: platform p over capacity} & pack\\
+C7 & Cell coverage & $\rho$ total; every entity non-empty; every joint or functional entity has a decision cell; every demanded domain has a functional entity & \texttt{coverage: entity e has no cell}; \texttt{no decision cell for domain d} & construct\\
+C8 & Link participation & every selected cell reachable from $\kappa(r)$; every selected decision cell reachable from some detection cell & \texttt{participation: cell c unreachable from root} & validate\\
+\bottomrule
+\end{tabularx}
+\end{table*}

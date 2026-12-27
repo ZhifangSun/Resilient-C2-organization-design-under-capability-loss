@@ -1,0 +1,523 @@
+% !TeX program = pdflatex
+%% ESWA manuscript prepared with the Elsevier CAS double-column template (cas-dc).
+%% Migrated from the QREI version and restructured according to ESWA_requirements.
+\documentclass[a4paper,fleqn]{cas-dc}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,calc}
+\definecolor{cubeBlue}{RGB}{40,83,126}
+\definecolor{cubeTeal}{RGB}{41,126,119}
+\definecolor{cubeGold}{RGB}{173,117,39}
+\definecolor{seriesSD}{RGB}{31,119,180}
+\definecolor{seriesRBA}{RGB}{255,127,14}
+\definecolor{seriesRD}{RGB}{44,160,44}
+\definecolor{seriesSDMRE}{RGB}{148,103,189}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=1.17}
+\graphicspath{{figures/}{figs/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\setlength{\heavyrulewidth}{.65pt}
+\setlength{\lightrulewidth}{.4pt}
+\setlength{\aboverulesep}{.55ex}
+\setlength{\belowrulesep}{.65ex}
+% proofs end on their last sentence
+\newenvironment{IEEEproof}{\par\noindent\itshape Proof.}{\par}
+\newcommand{\IEEEPARstart}[2]{#1#2}
+\newcommand{\appendices}{\appendix}
+% no ORCID identifiers are supplied, so the label would print empty
+\RenewDocumentCommand{\printorcid}{}{}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+%\shorttitle{Knowledge-based configuration of mission-critical SoS architectures}
+%\shortauthors{Z. Sun et~al.}
+
+\title[mode=title]{A knowledge-based configuration system for mission-critical system-of-systems architectures under element loss: typed capability cells and certifying inference}
+
+%\author[1,3]{Zhifang Sun}
+%\ead{zfsun@stu2024.jnu.edu.cn}
+%\credit{Conceptualization, Methodology, Software, Formal analysis, Writing -- original draft}
+%
+%\author[2,3]{Dongsheng Yang}
+%\cormark[1]
+%\ead{ydsh_chsh@163.com}
+%\credit{Supervision, Conceptualization, Funding acquisition, Writing -- review and editing}
+%
+%\author[1,3]{Lingtong Liao}
+%\ead{lingtongliao@163.com}
+%\credit{Investigation, Validation, Visualization}
+%
+%\author[1,3]{Qi Liang}
+%\ead{1479906702@qq.com}
+%\credit{Data curation, Software, Validation}
+%
+%\author[1,3]{Tian Zhou}
+%\ead{3240929396@qq.com}
+%\credit{Methodology, Investigation}
+%
+%\author[1,3]{Junjie Ma}
+%\ead{Junjiema_xmtra@163.com}
+%\credit{Software, Visualization}
+%
+%\affiliation[1]{organization={School of Management, Jinan University},
+%                city={Guangzhou},
+%                postcode={510632},
+%                state={Guangdong},
+%                country={China}}
+%
+%\affiliation[2]{organization={School of Public Management/Emergency Management, Jinan University},
+%                city={Guangzhou},
+%                postcode={510632},
+%                state={Guangdong},
+%                country={China}}
+%
+%\affiliation[3]{organization={Laboratory for Military-Civilian Integration Emergency Command and Control, Jinan University},
+%                city={Guangzhou},
+%                postcode={510632},
+%                state={Guangdong},
+%                country={China}}
+%
+%\cortext[1]{Corresponding author}
+
+\begin{abstract}
+Reconfiguring a mission-critical system-of-systems architecture after the loss of an element is still a manual exercise: composition is checked element by element, while the control structure, authority relation, information channels and platform assignment that the composition becomes are assembled by hand and never re-verified. We present a knowledge-based configuration system that makes this step decidable and explainable. Its knowledge base represents each capability as a cell with five typed port dimensions---direction, data type, protocol stack, semantic level and timing---and encodes eight structural constraints (single root, bounded depth, bounded span, authority monotonicity, command--information consistency, platform hosting, cell coverage, link participation) as explicit rules. Its inference engine composes cells, assigns commanders and packs platforms, and returns one of four answers: a verified architecture with a machine-checkable certificate, a proof of infeasibility carrying the violated constraint set, a construction failure, or a bounded-time unknown---never an unverified plan. We prove that the symmetric compatibility condition used in earlier composition models is necessary but not sufficient, and that validity is decidable, so the system's answers are themselves checkable. On a carrier strike group that loses its air-defence cruiser the architecture is rebuilt in a median of 28~s with unchanged command depth and span. Over 300 paired runs the system attains 0.882 mission completion against 0.861 for rule-based adaptation, 0.828 for robust design and 0.786 for static design, with a valid architecture in every response, whereas 15.3\% of robust-design responses are structurally invalid; exact enumeration of all platform-failure scenarios shows that organizational availability stays at 0.919 even when the platform failure rate reaches 0.20 (from 1.000 at 0.01).
+\end{abstract}
+
+\begin{keywords}
+knowledge-based configuration \sep system-of-systems architecture \sep typed ports \sep structural constraints \sep certifying inference \sep rule-based constraint repair \sep explainability
+\end{keywords}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Mission-critical system-of-systems architectures are reconfigured repeatedly---after an element is lost, a link degrades, or a mission is added. Each reconfiguration consumes scarce expert knowledge: which unit can take which role, which interface can carry which message, how far authority may be stretched. A carrier strike group makes the setting concrete. Its effectiveness depends as much on how command and control (C2) is arranged as on the platforms it contains: authority, span of control, depth of the command tree, the assignment of capability cells to platforms and the information channels between commanders decide whether a sensor track can become a decision and a decision an action. When the architecture matches the mission, the platforms deliver the capability they hold; when it does not, capability that exists in the inventory cannot be used.
+
+In current practice this knowledge lives in staff experience and in documents; it is applied element by element and never checked as a whole. A composition of capabilities can be checked node by node, but the architecture it becomes---command tree, authority relation, information channels, platform assignment and commander map---is assembled by hand and never re-verified. The result is a class of failure that component-level analysis cannot see: every element is serviceable, every mission is feasible, yet the assembled structure violates the rules it was designed against. A design may pass a capacity check and still disconnect command authority from its information path, leave a demand domain without a decision cell, or place cells on platforms that cannot host them.
+
+Machine learning is not the answer here: failure data are scarce, and a decision that moves command authority must be justified, not merely predicted. What is needed is a knowledge base that makes the rules explicit and an engine whose answers can be checked. This is the classical setting of knowledge-based configuration and expert systems \cite{felfernig2014,mittal1989}, in which domain objects and constraints are represented declaratively and an inference procedure derives an answer together with the evidence for it. We therefore treat the reconstruction of a mission-critical system-of-systems architecture as a knowledge-based configuration task. The knowledge base represents each capability as a cell with five typed port dimensions and encodes eight structural constraints as explicit rules. The inference engine composes cells, assigns commanders and packs platforms, and returns one of four answers: a verified architecture with a machine-checkable certificate, a proof of infeasibility carrying the violated constraint set, a construction failure, or a bounded-time unknown---never an unverified plan.
+
+The system is built to answer, not merely to optimise. Its knowledge base is serialised both as an ontology and as a rule base; its inference procedure is a deterministic generation operator that either constructs an architecture and validates it independently, or reports why it cannot. We prove that the symmetric compatibility condition used in earlier composition models is necessary but not sufficient for interface feasibility, and that structural validity is decidable. Consequently the system's answers are themselves checkable: a returned architecture carries a record of the eight checks, and an infeasibility answer is derived from an exhaustive argument rather than from a failed search. On a carrier strike group that loses its air-defence cruiser, the architecture is rebuilt in a median of 28~s of wall-clock time with unchanged command depth and span. Over 300 paired runs the system attains 0.882 mission completion against 0.861 for rule-based adaptation, 0.828 for robust design and 0.786 for static design, with a valid architecture in every response, whereas 15.3\% of robust-design responses are structurally invalid; exact enumeration of all platform-failure scenarios shows that organizational availability stays at 0.919 even when the platform failure rate reaches 0.20 (from 1.000 at 0.01).
+
+The contributions are as follows.
+\begin{itemize}
+\item \emph{A knowledge base for organizational architectures:} five typed port dimensions and eight structural rules over a seven-tuple organization, serialised as an ontology and a rule base and released with the artifact.
+\item \emph{A certifying inference engine:} an operator that composes cells, assigns commanders and packs platforms and returns one of four answers with its evidence; every returned architecture is re-checked by a validator that recomputes all eight rules. Necessary conditions, an assignment guarantee, the four-outcome semantics and a complexity decomposition are proved.
+\item \emph{An implemented system and adaptation loop:} a five-stage loop, a prototype, a certificate renderer and a case study.
+\item \emph{An evaluation:} 300 paired main runs against static, rule-based and robust baselines, ablations of representation, mechanism and optimiser, six concurrent disturbance scenarios, exact enumeration of all platform-failure scenarios, and a standalone comparison with two recent architecture-optimisation models.
+\end{itemize}
+
+Figure~\ref{fig:framework} summarises the system pipeline. A capability composition is filtered by the typed-interface rules; the inference engine builds the command tree, authority and information relations, assigns commanders and packs cells onto platforms; the validator checks the result; and the adaptation loop reopens the composition after a disturbance.
+
+\input{figures/fig_framework_body.tex}
+
+
+
+\section{Related work}\label{sec:related}
+
+\subsection{Knowledge-based configuration and self-adaptive systems}
+Knowledge-based configuration derives a valid artefact from a declarative model of components and constraints \cite{felfernig2014,mittal1989}. Classical configuration tasks assume a catalogue of components and a validity notion: a configuration is valid when the chosen components satisfy the compatibility and resource constraints. The present setting inherits this declarative stance but adds two complications. Its constraints are organizational---one root, bounded depth and span, authority monotonicity, command--information consistency, coverage and link participation---so they constrain relations rather than component attributes. Moreover, the artefact must be re-derived after a loss and must carry evidence for why a request is impossible. Constraint satisfaction and constraint programming supply the general machinery for such problems \cite{tsang1993}; our engine uses bounded finite-domain search, and we return to the relation with a general solver in Section~\ref{sec:inference}.
+
+Self-adaptive systems research supplies the runtime perspective. The field organises adaptation around feedback loops \cite{brun2009}, architecture-based adaptation \cite{oreizy1999,garlan2004,kramer2007}, runtime models \cite{blair2009,vogel2014}, claims and supporting evidence \cite{weyns2012claims}, and research roadmaps \cite{cheng2009,salehie2009}. Learning-based adaptation is reviewed elsewhere \cite{gheibi2021,li2024genai}, and recent work embeds continual learning in an expert system for self-optimisation \cite{masood2024continual}. These works decide when and how to adapt and give the representation of a managed system; they do not turn the structural specification into a rule base whose satisfaction can be certified, nor do they return a proof when no valid configuration exists.
+
+\subsection{Dependability, resilience and reconfiguration}
+Reliability engineering treats the question formally for hardware and software: failure modes are enumerated, redundancy is allocated and reliability is optimised before a system is fielded \cite{tetik2024satellite,osz2024redundancy}; a text-mining analysis shows that reliability methods have shifted over time toward tools applied later in development \cite{brown2024assessing}. Resilience engineering extends the question to absorbing a disturbance and recovering \cite{hollnagel2006,woods2015}; quantitative frameworks use the resilience triangle and related measures \cite{bruneau2003,liu2024resilience}, model resilience for high-dimensional interdependent systems under uncertainty \cite{duan2025resilience}, and reviews catalogue the definitions \cite{shen2020resilience}. Safety analysis adds that accidents arise from unsafe interactions among individually safe components \cite{leveson2011}; at the organizational level, resilience has been operationalised in project portfolio selection \cite{mahmoudi2022organizational}. These literatures quantify failure, availability or resilience; they do not give a rule-level certificate for a particular organizational structure.
+
+The reconfiguration question is closest to our work. Reliability-aware reconfiguration has been optimised for distribution systems \cite{ruiz2024reconfiguration}. Reliability analysis addresses command-and-control networks \cite{li2023reliability}, resilience assessment drone-swarm command-and-control systems \cite{zhao2026resilience}, and mission reliability UAV swarms subject to mission reconstruction \cite{gong2025mission}. Each evaluates a property of a structure; none admits the structure as a knowledge-base instance whose validity can be derived and audited.
+
+\subsection{Command-and-control architecture design}
+Organizational design treats structure as a fit between information-processing needs and coordination mechanisms \cite{galbraith1974,burton2018}; modularity research links standardized interfaces to reconfigurable architectures \cite{parnas1972,sanchez1996,baldwin2006}. The A2C2 programme investigated organizational adaptation through human-in-the-loop experiments \cite{orig7,orig6} and stimulated measures for mission--organization matching \cite{orig2}. Normative design separates mission planning from structure construction \cite{levchuk2002planning,levchuk2002}; granular computing combines task and platform granulation with genetic search \cite{orig4}. Recent formulations make other aspects of C2 design computational: information structure \cite{sun2021infostructure}, network reconfiguration by hierarchy entropy \cite{gao2022hierarchy}, architecture optimization for manned--unmanned systems \cite{wang2024pgqnsga2,wang2025alcaro}, and agility as a software product line \cite{amorim2023agility}; programme material on mosaic warfare and JADC2 \cite{darpa2017,dod2022} describe the distributed direction. These studies optimise a structure against a scalar objective and assume a feasible structure exists; they leave implicit both the mapping from a composition to a complete organization and the certificate that it satisfies its rules.
+
+\subsection{Research gap}
+The three streams meet but do not combine. Knowledge-based configuration provides declarative rules and explanations but has not been applied to organizational architectures; dependability research defines what to measure but not how to check a rule-level structure; C2 organization design optimises structures but leaves validity implicit. This paper combines them: a knowledge base of capability cells, typed ports and eight rules; an inference engine whose four answers are checkable; and an evaluation against static, rule-based and robust baselines and two standalone recent methods.
+
+\section{Knowledge representation}\label{sec:representation}
+
+The knowledge base describes three kinds of objects: capability cells, typed ports that connect them, and the structural rules an organization must satisfy. Definitions 1--6 fix the first two; Definition 7 and Table~\ref{tab:rules} state the rules.
+
+\subsection{Capability cells and the capability cube}
+
+\emph{Definition 1 (Capability cell):} A capability cell $c$ is the smallest composable unit of an architecture. It has an explicit type, quantifiable performance indicators, standardized composition interfaces and a knowledge representation of operational constraints:
+\begin{equation}\label{eq:cell}
+c=(id,\tau,\mathbf{p},\iota,\kappa).
+\end{equation}
+Here $id\in\mathbb{N}^{+}$ is the unique identifier; $\tau\in\mathcal{T}=\{D,C,E\}$ is the functional type (decision, coordination, execution); $\mathbf{p}\in[0,1]^{n}$ is a performance vector whose components are normalised indicators; $\iota$ is the interface specification; and $\kappa$ records applicability conditions, resource consumption and coordination requirements.
+
+\emph{Definition 2 (Capability cube):} The capability cube $\mathbb{C}$ is the set of available cells organised along three classification axes,
+\begin{equation}\label{eq:cube}
+\mathbb{C}=\{c_{ijk}\mid i\in\mathcal{T},\ j\in\mathcal{L},\ k\in\mathcal{G}\},
+\end{equation}
+where $\mathcal{L}=\{L_1,\ldots,L_m\}$ is a performance-level axis and $\mathcal{G}=\{G_1,\ldots,G_s\}$ groups cells by interface compatibility. The axes are descriptive labels; performance and interface characteristics need not be independent. A composition for mission requirement $m$ is a set of selected cells with assigned roles, $\Gamma=\{(c,r)\mid c\in\mathbb{C},\,r\in\mathcal{R}\}$, where $\mathcal{R}$ contains roles such as a primary decision node, a backup information-fusion channel or a coordination intermediary.
+
+Figure~\ref{fig:cube-representation} illustrates the representation. The cube is an index, not a validity claim: membership of a cell in the knowledge base says nothing about whether a configuration of cells is a valid organization.
+
+\input{figures/fig_cube_body.tex}
+
+\subsection{Typed ports and directed compatibility}\label{sec:interface}
+
+A symmetric interface condition $\iota(c_i)\cap\iota(c_j)\neq\varnothing$ says only that two cells share an interface element. It does not say that a message produced by one can be consumed by the other, in which direction it flows, or whether it arrives in time. The knowledge base therefore uses a directed, typed relation with five dimensions.
+
+\emph{Definition 3 (Typed port):} A cell $c$ exposes an input-port set $I(c)$ and an output-port set $O(c)$. A port is a quadruple
+\begin{equation}\label{eq:port}
+p=(\theta_p,\ \Sigma_p,\ \omega_p,\ \lambda_p),
+\end{equation}
+where $\theta_p\in\mathcal{D}\cup\{\star\}$ is the data type from the message vocabulary $\mathcal{D}$ ($\star$ is a transparent transport port), $\Sigma_p\subseteq\mathcal{P}$ is the set of protocol stacks the port speaks, $\omega_p\in\{0,1,2\}$ is its semantic level (generic, domain, mission), and $\lambda_p$ is the emission delay for $o\in O(c)$ or the freshness deadline for $i\in I(c)$, in milliseconds. Direction---input or output---completes the five port dimensions.
+
+\emph{Definition 4 (Directed compatibility):} For two distinct cells $c_i,c_j$,
+\begin{equation}\label{eq:compat}
+\mathrm{Compat}(c_i,c_j)=
+\begin{cases}
+1, & \exists\,o\in O(c_i),\ i\in I(c_j):\\
+   & \theta_o\simeq\theta_i,\ \Sigma_o\cap\Sigma_i\neq\varnothing,\\
+   & |\omega_o-\omega_i|\le1,\ \lambda_o\le\lambda_i,\\
+0, & \text{otherwise},
+\end{cases}
+\end{equation}
+where $\theta_o\simeq\theta_i$ holds when the types are equal or either is $\star$. The five clauses test direction, type, protocol, semantic level and timing respectively.
+
+\emph{Lemma 1:} $\mathrm{Compat}$ is not symmetric.
+
+\begin{IEEEproof}
+Let $O(c_1)=\{A\}$, $I(c_1)=\{C\}$ and $O(c_2)=\{B\}$, $I(c_2)=\{A\}$ for pairwise distinct types, with protocol, semantic and timing clauses satisfied. The output $A$ of $c_1$ matches the input $A$ of $c_2$, so $\mathrm{Compat}(c_1,c_2)=1$; no output of $c_2$ carries type $C$, so $\mathrm{Compat}(c_2,c_1)=0$. Asymmetry already arises from the type clause.
+\end{IEEEproof}
+
+\emph{Definition 5 (Interface feasibility):} The composition graph of $\Gamma$ is $G(\Gamma)=(\Gamma,E_\Gamma)$ with $E_\Gamma=\{(c_i,c_j):\mathrm{Compat}(c_i,c_j)=1\}$. The composition is interface feasible if and only if there is a root $c_r\in\Gamma$ with $\tau(c_r)=D$ such that (I1) no cell is isolated; (I2) every execution cell is reachable from $c_r$; (I3) every decision cell is reachable from some detection cell; (I4) every decision or coordination cell is reachable from $c_r$; and (I5) $c_r$ is reachable from some detection cell.
+
+\emph{Proposition 1:} The symmetric condition $\iota(c_i)\cap\iota(c_j)\neq\varnothing$ is necessary but not sufficient for interface feasibility, and hence for a structurally valid organization.
+
+\begin{IEEEproof}
+Take two cells that share protocol stack $S_2$ and the type vocabulary $\{A,B\}$, so the symmetric condition holds, while $\mathrm{Compat}(c_i,c_j)=0$ because the data types differ and the emission latency exceeds the freshness deadline. A composition containing this pair fails reachability (I2), and by Proposition~2 no valid organization exists for it.
+\end{IEEEproof}
+
+\subsection{Structural rules over architectures}\label{sec:rules}
+
+\emph{Definition 6 (Organization):} An organization generated from a composition $\Gamma$ is a seven-tuple
+\begin{equation}\label{eq:org}
+O=(E,T,A,F,\Pi,\rho,\kappa),
+\end{equation}
+where $E$ is a finite set of entities with a level map $\ell:E\to\{1,2,3\}$ (joint, functional, component); $T\subseteq E\times E$ is the command relation; $A\subseteq E\times E$ is the authority relation, the transitive closure of $T$ restricted to descending levels; $F\subseteq E\times E\times\mathbb{R}_{\ge0}$ is the information-flow relation with cumulative latencies; $\Pi:\Gamma\to\mathcal{P}$ assigns cells to platforms; $\rho:\Gamma\to E$ assigns each cell to one entity; and $\kappa:E\to D_\Gamma$ maps functional and joint entities to a decision cell, inherited by component entities from their parent. $D_{\mathrm{auth}}\subseteq D_\Gamma$ is the set of decision cells that carry a command-authority record in the inventory.
+
+\emph{Definition 7 (Structural validity):} An organization $O$ generated from $\Gamma$ is structurally valid with respect to $\mathcal{H}_{\mathrm{struct}}=(k_{\max},h_{\max})$ if and only if the eight rules C1--C8 of Table~\ref{tab:rules} hold. The rule base is the operational form of the definition: each rule has an identifier, a natural-language reading, a formal condition, the evidence the validator records when it fails, and the stage at which it is enforced. The evidence strings are drawn from the validator's report vocabulary; they are illustrative of the format in which a violated rule is reported.
+
+\input{tables_eswa/tab_rules.tex}
+
+The first four rules make the command structure an executable hierarchy; C5 requires every command relation to be supported by an information path; C6 couples capability to physical hosting; C7 prevents a composition from containing cells that no entity can employ; and C8 requires every selected cell to participate in the communication network. C1--C4 are standard organizational-design requirements; C5--C8 are the ones a capability-only formulation omits. C5 constrains the commanders of an edge while C8 constrains the cells of the composition, and a C6 failure is a hosting failure, not a command failure.
+
+\subsection{From definitions to a knowledge base}\label{sec:ontology}
+
+The same content is serialised as an OWL/RDF ontology and as a rule base; both are released with the artifact, and the ontology is a transport format rather than a second source of truth. Figure~\ref{fig:ontology} is an excerpt. A cell is an instance of \texttt{:CapabilityCell}; its ports are objects with a direction, a data type, a protocol, a semantic level and a timing attribute; a constraint is an object whose formal expression references the tuple of Definition~6. The eight rows of Table~\ref{tab:rules} are the complete rule base.
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\begin{minipage}{0.96\columnwidth}\scriptsize\ttfamily
+:CapabilityCell a :Class ;\\
+\hspace*{1.2em}:hasType :Decision ;\\
+\hspace*{1.2em}:hasPort [ :direction :out ; :dataType :Track ;\\
+\hspace*{5.8em}:protocol :Link16 ; :semanticLevel :Domain ; :timing 250 ] .\\
+:Constraint :C5 ; :on :CommandEdge ;\\
+\hspace*{1.2em}:formal "Reach(kappa(u), Gamma) and latency = lambda\_uv" .\\
+:Answer a :Class ; :verdict :SAT, :UNSAT, :FAIL, :UNKNOWN ;\\
+\hspace*{1.2em}:carries :Certificate, :Obstruction, :FailureStage, :SearchBudget .
+\end{minipage}}
+\caption{Excerpt of the released ontology and rule-base vocabulary. Identifiers and the formal strings are the ones used by the engine; the full ontology contains the eight rules and the four answer classes.}\label{fig:ontology}
+\end{figure}
+
+The representation has two consequences that the rest of the paper uses. First, validity is a property of the pair $(\Gamma,O)$, so it can be measured independently of any objective value. Second, because cells, ports and rules are finite objects, the question of whether a composition admits a valid organization is decidable; Section~\ref{sec:inference} gives the procedure and its guarantees.
+
+\section{Inference engine}\label{sec:inference}
+
+The inference engine answers one question: given a composition $\Gamma$, the current organization and the bounds $\mathcal{H}_{\mathrm{struct}}=(k_{\max}=5,h_{\max}=3)$, does a valid organization exist, and if so which? It returns one of four answers and the evidence for that answer. This section defines the answers, the generation operator $\Psi$ that computes them, and what the answers guarantee.
+
+\subsection{Four answers and their evidence}\label{sec:answers}
+
+Let $\mathcal{O}_{\mathrm{valid}}$ be the organizations that satisfy C1--C8. The engine is the partial map
+\begin{equation}\label{eq:psi-range}
+\Psi:\Gamma\longmapsto\mathcal{O}_{\mathrm{valid}}\cup\{\bot_{\mathrm{inf}},\bot_{\mathrm{fail}},\bot_{\mathrm{timeout}}\}.
+\end{equation}
+Its four outcomes are distinguished by what the caller may conclude (Table~\ref{tab:answers}). A verified answer (SAT) carries the seven-tuple and a certificate: the value of every one of C1--C8 as recomputed by the validator from the tuple. An infeasibility answer (UNSAT) carries an obstruction and the rule set that certifies it: either no admissible root exists (C1, C7 or C8), or the exact packing search has exhausted its tree (C6). A construction failure (FAIL) records the stage and reason at which the construction failed; it does not establish infeasibility. An unknown answer (UNKNOWN) records the budget, the stage reached and the budget consumed. Only the two decisive answers are conclusions; the other two are reports about the search.
+
+\input{tables_eswa/tab_answers.tex}
+
+The distinction between UNSAT and FAIL is central. \emph{No admissible root} is a proof: the condition depends only on $\Gamma$, so if no candidate root survives the test, no valid organization exists for any choice. \emph{An exhausted assignment search} is a proof for the fixed tree only and is reported as a failure unless infeasibility is established for every tree. \emph{Packing} is checked by best-fit-decreasing and, when needed, branch-and-bound over residual capacities; an exhausted branch-and-bound is a proof that no assignment respects the capacities. The asymmetry between finding and proving is why the engine distinguishes them.
+
+\subsection{The generation operator}\label{sec:psi}
+
+Algorithm~\ref{alg:psi} specifies $\Psi$. It is deterministic given $(\Gamma,O_t,\mathcal{H}_{\mathrm{struct}})$ and the platform state, so a reported organization can be recomputed from its composition.
+
+\begin{algorithm*}[!t]
+\caption{Organization generation $\Psi(\Gamma,O_t,\mathcal{H}_{\mathrm{struct}})$}\label{alg:psi}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} composition $\Gamma$; current organization $O_t$; bounds $\mathcal{H}_{\mathrm{struct}}=(k_{\max},h_{\max})$; platform state
+\STATE \textbf{Output:} validated $O=(E,T,A,F,\Pi,\rho,\kappa)$, or $\bot_{\mathrm{inf}}$, $\bot_{\mathrm{fail}}$, $\bot_{\mathrm{timeout}}$
+\STATE $C_r\gets\{c\in D_{\mathrm{auth}}:\ \mathrm{Reach}(c,\Gamma)=\Gamma,\ c\in\mathrm{Reach}(\text{detection},\Gamma),\ \text{each domain keeps a decision cell in }\Gamma\setminus\{c\}\}$
+\IF{$C_r=\varnothing$} \RETURN $\bot_{\mathrm{inf}}$ \COMMENT{no admissible root: C1, C7, C8}
+\ENDIF
+\STATE choose $r^\ast$ from $C_r$; build the joint root, one functional entity per demand domain and one component entity per execution domain; set parents, levels and span (C1--C4, C7)
+\STATE assign commanders by backtracking over candidate decision cells (C5); on exhaustion \RETURN $\bot_{\mathrm{fail}}$; on budget exhaustion \RETURN $\bot_{\mathrm{timeout}}$
+\STATE pack deployable cells by best-fit-decreasing, then exact branch-and-bound (C6); on exhaustion \RETURN $\bot_{\mathrm{inf}}$; on budget exhaustion \RETURN $\bot_{\mathrm{timeout}}$
+\STATE assemble $O=(E,T,A,F,\Pi,\rho,\kappa)$ and run \textsc{Validate}$(O)$ independently on C1--C8
+\STATE \RETURN $O$ if valid, else $\bot_{\mathrm{fail}}$
+\end{algorithmic}
+\end{algorithm*}
+
+The construction proceeds from the root outwards. The root is chosen from authority cells that reach every cell of $\Gamma$ and are themselves reachable from a detection cell; demand domains become functional entities and their execution cells become component entities. Commander assignment searches over the decision cells of each entity under the parent--child reachability condition; because candidate sets rank cells by level and hosting, the first admissible assignment is usually found early. Platform packing is bin packing: best-fit-decreasing decides most runs, and exact branch-and-bound certifies the cases where it fails. Validation recomputes C1--C8 from the tuple without reusing intermediate state.
+
+Span control is a construction step rather than a post-hoc repair. When the number of demand domains exceeds $k_{\max}$, siblings of the same level are merged; a merge preserves C1 and C4 because the composite keeps the level of its members and adopts their children, and it terminates because each merge removes one entity. The reported inventory has four demand domains, so the step is inactive; the released test suite exercises it at $k_{\max}=2,3,4$.
+
+\subsection{What an answer guarantees}\label{sec:guarantees}
+
+Three results make the answers trustworthy. The first states what an input must satisfy for any valid organization to exist; the second states when the assignment search can be trusted; the third classifies the four outcomes.
+
+\emph{Proposition 2 (Necessary conditions):} If a composition $\Gamma$ with $|\Gamma|\ge1$ admits a structurally valid organization, then (a) $\Gamma$ contains an authority cell $c_r$ with $\mathrm{Reach}(c_r,\Gamma)=\Gamma$ that is reachable from a detection cell, and $\Gamma$ satisfies I1--I5 with $c_r$ as root; (b) $\Gamma$ is packable under the platform capacities; (c) $\Gamma$ is command realisable; and (d) its demand domains admit a command tree of depth at most $h_{\max}$ and span at most $k_{\max}$.
+
+\begin{IEEEproof}
+(a) C1 requires the root to be commanded by an authority cell $\kappa(r)=c_r\in D_{\mathrm{auth}}$, and C8 with that root gives I1--I5. (b) C6 is a platform assignment respecting capacity, which is exactly packability. (c) C5 assigns a commander to each entity and requires a path between the commanders of every command edge. (d) C1--C4 require a tree within the depth and span bounds. \end{IEEEproof}
+
+\emph{Proposition 3 (Assignment guarantee):} Let $T$ be the command tree constructed by Algorithm~\ref{alg:psi} with root cell $r^\ast\in C_r$, and suppose $\Gamma$ satisfies conditions (a), (b) and (d) of Proposition~2. Let $B_{\mathrm{first}}(T)$ be the number of search nodes visited before the first admissible assignment and $B_{\mathrm{exhaust}}(T)$ the number needed to enumerate the whole candidate space of $T$. Then (i) if $T$ is assignable and the budget $B_{\mathrm{ass}}\ge B_{\mathrm{first}}(T)$, the search returns an assignment; (ii) if $T$ is not assignable and $B_{\mathrm{ass}}\ge B_{\mathrm{exhaust}}(T)$, the search returns a failure and $\Psi$ reports $\bot_{\mathrm{fail}}$; (iii) otherwise it reports $\bot_{\mathrm{timeout}}$. The guarantee concerns the assignment phase only; the outcome of $\Psi$ also depends on packing and on independent validation.
+
+\begin{IEEEproof}
+Algorithm~\ref{alg:psi} builds a single root, one parent per entity, depth at most $h_{\max}$ and span at most $k_{\max}$ (C1--C4). The candidate set of each entity contains every decision cell admissible for its parent, and the parent-first backtracking search visits exactly the assignments admissible under the fixed tree, in a fixed order, so it finds one in at most $B_{\mathrm{first}}(T)$ nodes if one exists and can conclude failure only after exhausting $B_{\mathrm{exhaust}}(T)$ nodes. \end{IEEEproof}
+
+\emph{Proposition 4 (Four outcomes):} For every $\Gamma$, $\Psi$ returns exactly one of: (i) an organization $O$ with \textsc{Validate}$(O)$ valid; (ii) $\bot_{\mathrm{inf}}$, in which case no valid organization over $\Gamma$ exists; (iii) $\bot_{\mathrm{fail}}$, in which case the construction failed for this composition and tree and infeasibility is not established; or (iv) $\bot_{\mathrm{timeout}}$, in which case a search budget was exhausted and the question is open.
+
+\begin{IEEEproof}
+The operator can return $\bot_{\mathrm{inf}}$ from two places only: the root test (if no authority cell reaches all of $\Gamma$, C8 fails for every root and Proposition~2(a) gives infeasibility) and an exhausted packing search (which enumerates the complete space, so no admissible assignment exists). Every other failure is reported as $\bot_{\mathrm{fail}}$, because a failed construction does not show that another construction would fail. Budget exhaustion in either bounded search returns $\bot_{\mathrm{timeout}}$. On completion the validator recomputes C1--C8 from the tuple without reusing construction state. \end{IEEEproof}
+
+The operator's cost decomposes along the same stages,
+\begin{equation}\label{eq:complexity}
+\begin{aligned}
+T_\Psi(n,p,e)={}&T_{\mathrm{root}}(n,e)+T_{\mathrm{assign}}(n,e)\\
+&+T_{\mathrm{pack}}(n,p)+T_{\mathrm{validate}}(n,e),
+\end{aligned}
+\end{equation}
+where the root term is at most $n_c$ reachability searches ($n_c=|C_r|$), the assignment term is bounded by the budget $B_{\mathrm{ass}}$ times a shortest-path computation, packing is bin packing and has no polynomial bound in general (bounded by $B_{\mathrm{pack}}$ nodes), and validation is $O(n(e+n\log n))$. In the evaluated runs the best-fit pass always succeeded, the packing budget was never exhausted and the assignment search visited at most five nodes.
+
+\subsection{Why a general constraint solver is not the whole answer}\label{sec:solver}
+
+Encoding C1--C8 directly in a constraint solver is possible. C1--C5 and C7 translate into finite-domain variables and table constraints; C6 is a bin-packing constraint for which a solver would introduce auxiliary variables or a search over assignments; C8 is reachability and is most naturally handled by a graph filter rather than by linear inequalities. A CP or MILP solver would therefore return a model or an infeasibility verdict, and for large instances it might find a model faster.
+
+The difference is not speed but the answer. A solver returns a model or INFEASIBLE; it does not return, in the domain vocabulary, which rule blocks the request or at which stage the obstruction arose. The five typed ports must first be linearised, losing the distinction between a type, protocol, semantic and timing violation that the engine reports separately. The engine is a domain-specific inference layer: exact bounded search for the two finite subproblems where a proof is cheap, a graph test for the root, and a validator that certifies every answer. A CP-SAT comparison is left to future work; the contribution is the form of the answer, not a speed advantage.
+
+\section{The adaptation loop}\label{sec:loop}
+
+The engine is embedded in SDMRE, a five-stage loop that turns observations into requirements, requirements into a composition, a composition into an organization and an organization into an outcome. Figure~\ref{fig:sdmre} shows the cycle for one event; Table~\ref{tab:answers} should be read as the interface between stages 3--4 and the caller.
+
+\input{figures/fig_sdmre_body.tex}
+
+\emph{Sensing} compares the current state $S_t$ with the previous one and computes the shortfall
+\begin{equation}\label{eq:trigger}
+\Delta_t=\max\Big\{1-E_t,\ \beta_{\mathrm{lost}}\frac{|\Gamma_t\setminus\mathcal{A}_t|}{|\Gamma_t|}\Big\},
+\end{equation}
+where $E_t$ is the current effectiveness, $\mathcal{A}_t$ the available cells and $\beta_{\mathrm{lost}}=0.8$. Reconfiguration fires when the shortfall exceeds a threshold $\theta$ or a critical event occurs; hysteresis ($\rho=0.6$) and an armed flag prevent oscillation, and the loss of the joint command node overrides the threshold. \emph{Deconstruction} maps each active mission to a three-dimensional requirement $d(m)=[d_D,d_C,d_E]^{\top}$ through a task--capability matrix, and aggregates demands across concurrent missions by the convention supplied for the scenario (sum for independent parallel missions, maximum for sequential missions, priority-weighted sum otherwise).
+
+\emph{Matching} selects a composition $\Gamma\subseteq\mathbb{C}$ that minimises the normalised preference functional
+\begin{equation}\label{eq:objective}
+J(\Gamma)=\alpha\,C(\Gamma)+\beta\,T(\Gamma)-\gamma\,E(\Gamma)+P\cdot\mathrm{viol}(\Gamma),
+\end{equation}
+where $C$ is normalised cost, $T$ normalised time and $E$ the priority-weighted effectiveness; delivered supply is discounted by connectivity to the command root, $e^{-\ell_r(c)/\tau_{\mathrm{conn}}}$ with $\tau_{\mathrm{conn}}=260$~ms, so a composition that is nominally sufficient but poorly connected scores as insufficient. The search is a genetic heuristic with feasibility-prioritised initialisation, generation-dependent mutation, local repair and elitism; its details are in the released code. Section~\ref{sec:evaluation} reports that the repair step, not the genetic search, carries the measured gain.
+
+\emph{Reconfiguration} calls the operator of Section~\ref{sec:inference}, $O_{t+1}=\Psi(\Gamma^\ast,O_t,\mathcal{H}_{\mathrm{struct}})$. Adopting a new organization costs structural change,
+\begin{align}
+\delta(O,O')&=\tfrac12\delta_T+\tfrac15\delta_{\Pi}+\tfrac3{10}\delta_{\rho},\label{eq:structchange}\\
+\mathrm{ReconfigCost}&=\lambda_1\frac{|\Gamma\triangle\Gamma'|}{|\Gamma|+|\Gamma'|}+\lambda_2\,\delta_T(O,O').\label{eq:reconfig}
+\end{align}
+with $\delta_X=|X\triangle X'|/|X\cup X'|$ and $\lambda_1=0.6$, $\lambda_2=0.4$. The candidate is executed only if the effectiveness gain exceeds $\eta$ times its cost ($\eta=0.10$), which keeps a valid but marginally better organization from being adopted. \emph{Evaluation} scores the outcome on mission completion, response timeliness, resource utilization, structural stability and reconfiguration cost.
+
+Two feedback channels close the loop: the criterion weights and trigger threshold are updated from the normalised loss vector (exponentiated gradient and a clipped threshold step), and capability learning is specified as a fourth loop but is not exercised. Section~\ref{sec:evaluation} tests whether the feedback improves performance: on the scenarios tested it does not measurably improve completion, and we retain it for stability rather than for performance.
+
+\section{Case study: a strike group under platform loss}\label{sec:case}
+
+The case study is the smallest unit of evidence a practitioner can inspect: one scenario, one method and the organization the system returns at each event, at the level of entities, platforms and structural indicators. All values are produced by the released code with seed 0. The platform roster and command levels follow the public baseline mapped in Table~\ref{tab:grounding}; the numeric inputs are calibrated scenario parameters.
+
+\subsection{Setting and inputs}
+
+The group comprises fifteen platforms carrying fifty-one capability cells (17 decision, 14 coordination and 20 execution); total platform capacity is 58 load units against 59.5 units of cells, so the hosting rule C6 binds from the outset. Five missions are active and the time-sensitive strike at $t=73.3$ adds a sixth. Three events are injected: a priority rise at $t=21$, loss of the air-defence cruiser CG-1 at $t=47.2$, and the time-sensitive strike at $t=73.3$. The planner supplies four inputs: the mission list with priorities and deadlines, current platform status, link state as per-channel latency, and the cell inventory with ports and availability.
+
+\subsection{What the operator returns}
+
+Table~\ref{tab:case} lists the organization returned after the platform loss and the structural indicators at each event. The organization has fifteen entities in three levels, depth three and maximum span five, and satisfies all eight rules. Its root is the joint command entity hosted on the carrier; four functional command entities cover air-defence, anti-submarine, ISR and strike; ten component entities carry the execution cells on the platforms where they are hosted.
+
+\input{tables_eswa/tab_case.tex}
+
+\input{figures/fig_case_tree.tex}
+
+The loss of CG-1 removes the platform hosting the anti-submarine command entity. The rebuilt organization moves that entity to CG-2, the surviving cruiser, and the root entity absorbs the authority cells CG-1 no longer carries, growing from four to six cells. The strike entity keeps its platform but drops from four cells to two, and three component entities change their cell counts as capability is redistributed. Entity count, depth and span do not change: the reconfiguration repairs the structure without redesigning it.
+
+The structural indicators move in the desired direction: redundancy rises from 0.95 to 0.99, mean information latency falls from 88.6~ms to 70.7~ms because surviving links are shorter, and the share of cells whose information crosses a platform boundary rises from 0.53 to 0.60. The organization that takes over is therefore not merely valid; it is more redundant and faster, with two more cells rather than a new design. Table~\ref{tab:case} reports the same indicators at every stage: the organization is valid at all four, including the two events that require no structural change, and the two stages after the loss are identical because the third event leaves the organization unchanged.
+
+\subsection{Cost, time and the planner's checkpoints}
+
+The system runs in a median of 28~s per scenario on one core of a commodity processor (mean 39~s over the 300 released runs), against hours to days of a deliberate planning cycle, with a median of about 9300 objective evaluations. The output is not a plan but a candidate architecture with a certificate, and it enters a decision process at five checkpoints: the planner verifies the inputs; the requirement vector is reviewed against the mission list; the composition is reviewed for cells the commander is unwilling to expose; the organization is reviewed as a command structure; and the approved structure is issued. The system does not remove the commander from the loop; it removes the manual assembly of the structure and the unverified assumptions that accompany it.
+
+
+
+\section{System implementation and explainability}\label{sec:system}
+
+\subsection{Architecture and inputs}
+
+The prototype implements the knowledge base, engine, adaptation loop and validator as four modules over a shared JSON schema. Its input is a record with the inventory (cell identifier, type, five-dimensional ports, indicators, host platform, load), the mission list (domain, priority, deadline, requirement vector), the platform state (capacity, hosted cells, link latencies) and the bounds ($k_{\max}$, $h_{\max}$, search budgets); its output is one of the four answers of Table~\ref{tab:answers} with evidence. Figure~\ref{fig:framework} shows the pipeline: ontology and rule base are loaded and checked; the input is validated; sensing and deconstruction produce the requirement vector; matching selects a composition; the inference engine builds and validates candidates; the validator recomputes C1--C8 from the tuple; the certificate renderer writes the answer. The system is standard-library Python, has a unit-test suite for the packing counterexample and span control, and records each run's inputs, seven-tuple, validator record and composition.
+
+The system is implemented in standard-library Python, so it runs without an external solver, and the released artifact includes a unit-test suite that covers the packing counterexample and span control. Each run writes its inputs, the returned seven-tuple, the validator's record and the selected composition, so a reader can recompute any reported number from the per-run records.
+
+\subsection{Runtime}
+
+The system answers a query in seconds rather than hours. Over the 300 main-comparison runs the wall-clock time per scenario---initial design plus three event responses---has median 28~s and mean 39~s on one core, with about 9300 objective evaluations. In the sequential ablation the wall-clock cost is 34.5~s for the proposed method, 34.3~s for NSGA-II, 15.9~s for a standard GA and 0.6~s for the greedy constructor (Table~\ref{tab:ablation}); the modelled deployment response is 0.97 simulation units against 1.21 for robust design. Runtime grows superlinearly with inventory size (median 2.5~s at 26 cells, 30.7~s at 51, 82.0~s at 102, 82.9~s at 153; fitted exponent 2.04 against 2.89 for static design): the method is slower below about 100 cells and faster above it.
+
+\subsection{Certificate rendering}
+
+The certificate is the user-facing form of an answer (Figure~\ref{fig:certificate}). In the satisfiable case it names the answer, query, organization summary, the verdict of each of C1--C8, the validator's independent verdict and a digest; each rule entry is produced by the validator from the tuple, not from the construction trace. In the infeasible case it names the stage that closed the question, the failing rule set and why the obstruction is independent of the construction. The record is generated by the same code path as a live query.
+
+\input{figures/fig_certificate_body.tex}
+
+
+
+\subsection{Why not a learned policy}
+
+One might ask why the response to an event is not learned. Failure data are scarce: a carrier strike group loses a cruiser rarely, and the same event is not repeated across many independent instances. A decision that moves command authority must be justified, not merely predicted; an operator accountable for a structure needs the rule that licenses it. And constraints change while a model does not: a new platform, link protocol or span bound is a line in the rule base, not a retraining campaign. Learned components can still help where the rules leave freedom---tuning criterion weights, ranking candidate cells or proposing repair moves---but the validity answer must come from the rule base and the validator.
+
+\section{Evaluation}\label{sec:evaluation}
+
+\subsection{Design and protocol}\label{sec:protocol}
+
+The scenario is that of Section~\ref{sec:case}: fifteen platforms, a 51-cell inventory (17 decision, 14 coordination, 20 execution cells), total capacity 58 against 59.5 load units of cells. Five missions are active initially; the sequential scenario injects the three events of Section~\ref{sec:case}. Requirements are expressed in inventory-share units and calibrated once, before any disturbance, so that a full-strength organization attains 1.00 mean completion; coordination supply is abundant, so the calibrated coordination requirement sits at its lower bound.
+
+\emph{Public-data grounding.} The scenario is not an operational dataset, but its structure is taken from public sources, summarised in Table~\ref{tab:grounding}. The force roster follows the baseline carrier strike group of OPNAVINST 3501.316C \cite{opnav2017csg}: one aircraft carrier, five to seven large surface combatants, a carrier air wing, a combat-logistics ship and submarines assigned in direct support. The 15-platform instance is a tailored package within that baseline: one CVN, two cruisers and three destroyers (five large surface combatants), two attack submarines, one fast combat support ship, three strike-fighter squadrons, one AEW squadron, one electronic-warfare squadron and one antisubmarine squadron. The three-level joint/functional/component hierarchy and the five demand domains follow the published A2C2 setting \cite{orig7,orig6,levchuk2002planning,levchuk2002}. Quantities that the public sources do not fix---cell indicators, loads, link latencies, requirement thresholds and the failure-rate sweep---are scenario parameters calibrated for this study. In particular, $p\in[0.01,0.20]$ is a stress range chosen to locate the boundary, not an estimate of any fleet's failure probability.
+
+\input{tables_eswa/tab_grounding.tex}
+
+The evaluation asks five questions: whether the capability-cell representation produces better architectures than a platform-centric representation under the same search effort (Q1); which loop mechanism contributes (Q2); how much depends on the genetic search itself (Q3); whether the advantage survives concurrent, coupled and structural disturbances (Q4); and how run time and structural validity behave as the inventory grows (Q5).
+
+\emph{Baselines.} \emph{Static design} (SD) uses a platform-centric representation: the decision unit is a platform, all hosted cells are activated together, and interoperability is assumed; it is optimised once with the same budget and never revised. \emph{Rule-based adaptation} (RBA) adds a transfer rule to SD: a lost platform's function is re-hosted on the strongest surviving same-domain platform. \emph{Robust design} (RD) optimises SD against three platform-loss variants and re-solves after every event. \emph{SDMRE} is the proposed system; \emph{cell-static} is SDMRE with the loop disabled. Two recent architecture-optimisation models, PGQ \cite{wang2024pgqnsga2} and ALCARO \cite{wang2025alcaro}, are compared in Section~\ref{sec:res-external}. Both start from a random population and neither uses the proposed system's repair or demand-guided initialisation; ALCARO's organization-level criteria are evaluated with the shared $\Psi$/validator.
+
+\emph{Metrics.} Mission completion is the priority-weighted mean attainment $R=\sum_k\pi_kq_k/\sum_k\pi_k$, where $q_k$ combines coverage of each requirement dimension, a timeliness factor $\exp(-\max(0,\mathrm{Resp}-d_k)/(d_k/4))$, a concurrency factor and a structural factor that is one for a valid organization and decreases with violated constraints. Response time is the modelled interval from detection to full deployment; structural validity is the fraction of responses whose organization satisfies C1--C8; structural change is $\delta$ of (\ref{eq:structchange}); reconfiguration cost is (\ref{eq:reconfig}).
+
+\emph{Statistical protocol.} Every comparison is paired: seeds control the inventory draw, cell indicators, event times and search seed, so both methods in a pair see the same instance. The main comparison uses 300 seeds; the representation ablation 30; mechanism, robustness and concurrent studies 12; budget and difficulty sweeps 6 per level; interface density 8 per level; inventory size 12 per size up to 76 cells and 20 at 102 and 153. Intervals are 95\% percentile bootstrap intervals of the paired difference (4000 resamples). Significance uses the paired $t$ and Wilcoxon signed-rank tests; the effect size is Cohen's $d_z=\bar d/s_d$; the three main comparisons are Holm-adjusted; all tests are two-sided at $\alpha=0.05$. The complete artifact is released.
+
+\subsection{Main results}\label{sec:res-main}
+
+Table~\ref{tab:main} reports mission completion after each event, the mean over the sequence, response time and structural validity over 300 paired runs; Figure~\ref{fig:event-comparison} shows the event-specific comparison. After the first event, completion is 0.920 for static, rule-based and robust design and 0.944 for the proposed system; the platform loss then separates them: static design falls to 0.729 and 0.709 because its composition is frozen and the lost cruiser's cells cannot be replaced, whereas the adaptive designs recover part of the loss. Robust design is the weakest adaptive method (0.828) and is structurally invalid in 15.3\% of responses. The proposed system has the highest completion at every stage: paired differences of 0.095 over static design, 0.020 over rule-based adaptation and 0.054 over robust design, all significant after Holm correction ($p\le1.5\times10^{-160}$), with standardised paired effects of 3.25, 1.39 and 1.06.
+
+\input{tables_eswa/tab_main.tex}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/vivid/fig_events.pdf}
+\caption{Event-specific mission completion. Bars are means and the whiskers one standard deviation; the arrow marks the best method at each event. Static design does not reconfigure and is therefore absent from the right panel. The figure is drawn from the thirty-seed run that the figure was generated from; the corresponding values for the full three hundred seeds are the per-event columns of Table~\ref{tab:main}.}\label{fig:event-comparison}
+\end{figure*}
+
+Response time qualifies this ranking. Static design does not reconfigure. The proposed system responds in 0.97 simulation units, rule-based adaptation in 0.95 and robust design in 1.21, because robust design evaluates a disturbance set at every event. The proposed system therefore dominates robust design on both criteria; against rule-based adaptation it spends 0.02 more response time for 0.020 more completion. Structural validity separates the methods more sharply than completion: static design, rule-based adaptation and the proposed system return a valid organization in every response, whereas robust design is invalid in 15.3\% of responses. The mean is the arithmetic mean of the three post-event completions; priority weighting applies to missions within a stage, and the three stages carry equal weight.
+
+\subsection{Mechanism attribution}\label{sec:res-mechanism}
+
+Table~\ref{tab:ablation} collects the ablations that isolate representation, mechanism and optimiser; the complete per-variant tables are archived with the artifact. Three findings stand out.
+
+\input{tables_eswa/tab_ablation.tex}
+
+\emph{Feasibility repair is the main performance source.} Removing it lowers completion from 0.885 to 0.821 on the sequential scenario and from 0.803 to 0.748 on the coupled scenario, and more than doubles the reconfiguration cost (0.24 against 0.09). The directed interface model contributes a smaller completion difference (0.874 against 0.885; 0.796 against 0.803 on the coupled scenario), but both variants produce valid organizations; what differs is the set of compositions the search can represent. The representation alone does not improve the initial completion (0.781 against 0.795 for a platform-centric cell-static design); its contribution is structural, exposing organizations a platform-centric unit cannot express.
+
+\emph{The optimiser contributes feasibility, not objective value.} The proposed search is indistinguishable from NSGA-II on completion (0.885 against 0.884, 34.5 against 34.3~s per scenario). A standard GA without feasibility-prioritised initialisation and repair reaches 0.846, because much of its budget is spent on compositions that violate interface or capacity constraints. The greedy constructor reaches 0.873 at 0.6~s, within 0.012 of both searches, and the gap does not close with more computation: both population searches plateau at the smallest budget tested ($\approx 2463$ evaluations) and the greedy method is flat at 0.868 (Figure~\ref{fig:budget}). At this inventory size the search buys a small improvement in the selected composition; the case for the engine rests on the validity guarantees and on scaling.
+
+\emph{Robustness and concurrent disturbance.} Under random removal of 10--50\% of the inventory the proposed system is numerically highest at every level, but no paired difference is significant (at most 0.012 against rule-based adaptation, $p\ge0.07$; Figure~\ref{fig:robustness}); the two adaptive designs degrade at the same rate. In five of sixty runs the damaged inventory admits no valid organization and the proposed system reports a proved infeasibility. In the five concurrent scenarios and the incomplete-library case it leads in four of six, reaching 0.912 under two simultaneous platform losses (against 0.906 and 0.818 for rule-based and robust design) and 0.950 under loss of both joint-command authority cells. It trails static design by 0.024 under link degradation (0.687 against 0.711); there rule-based and robust design produce a valid organization in none of their responses, whereas static design and the proposed system do in every response.
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/vivid/fig_robust.pdf}
+\caption{Robustness to capability loss. Left: completion against the fraction of the inventory removed; points are means and the whiskers one standard deviation. Right: paired difference between the proposed system and rule-based adaptation at each level, with the interval of the paired difference; no level survives Holm correction.}\label{fig:robustness}
+\end{figure*}
+
+The stress tests locate where the advantage ends. At task-difficulty targets 0.75, 0.85, 0.95 and 1.05 the proposed system reaches 0.655, 0.746, 0.848 and 0.907 against 0.641, 0.730, 0.823 and 0.853 for rule-based adaptation, its margin growing from 0.014 to 0.054. Scaling the coordination requirement lowers completion for every method, with a proposed-system margin of 0.017--0.019. At a gateway fraction of 0.25 it reaches 0.357 against 0.359---inside one standard deviation---whereas at full density the gap is 0.023. Increasing concurrent missions from five to forty-five makes the advantage grow (0.887 to 0.602 against 0.864 to 0.324): it is bounded by the inventory and largest when the deployment budget binds.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\columnwidth]{figures/vivid/fig_scale.pdf}
+\caption{Median run time per scenario against inventory size on logarithmic axes; the shaded band spans the interquartile range. Structural validity is reported in the text: static design is valid in all runs up to 51 cells and in none at 76 cells or beyond, whereas the proposed system is valid in every run.}\label{fig:scale}
+\end{figure}
+
+\emph{Scaling and validity.} Run time grows superlinearly, with fitted log-log exponents of 2.89 for static design and 2.04 for the proposed system (Figure~\ref{fig:scale}): 30.7 against 13.2~s at 51 cells, 82.0 against 86.8~s at 102, and 82.9 against 131.0~s at 153. Structural validity is where the methods differ: static design produces a valid organization in all twelve runs up to 51 cells and in none at 76 cells or beyond (twelve runs at 76; twenty each at 102 and 153), because a whole-platform composition at those sizes contains cells with no admissible partner. The proposed system produces a valid organization in every run at every size. Neither budget was exhausted.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\columnwidth]{figures/vivid/fig_budget.pdf}
+\caption{Completion against the evaluation budget. The horizontal axis is the mean number of objective evaluations performed at each budget setting, so the three searches are compared at comparable cost rather than at comparable parameter values; the shaded region marks the budgets beyond which no search improves.}\label{fig:budget}
+\end{figure}
+
+\subsection{Architectural availability under platform failure}\label{sec:res-reliability}
+
+A valid organization is structurally correct; a system-level assurance argument also needs a probability. We evaluate the deployed organization against every failure scenario: platform failures are independent with rate $p$, a failure removes the cells hosted on the failed platform, and the scenario space is the power set of the 14 platform-hosting cells, enumerated exactly (470 to 14{,}913 scenarios depending on $p$, the tail pruned below $10^{-7}$). \emph{Retain} keeps the deployed organization and drops the dead cells; \emph{rebuild} selects a composition on the surviving cells with the greedy constructor and certifies the organization built from it. The indicators are organizational availability
+\begin{equation}\label{eq:availability}
+A_O(p)=\sum_{s\subseteq\mathcal{P}}\Pr(s)\,\mathbf{1}\big[\Psi(\Gamma\mid s)\ \text{is certified}\big],
+\end{equation}
+where $\Pr(s)=p^{|s|}(1-p)^{n-|s|}$, and expected completion $E[R](p)=\sum_s\Pr(s)\,R(O(s),s)$.
+
+\input{tables_eswa/tab_reliability.tex}
+
+\input{figures/fig_reliability.tex}
+
+Table~\ref{tab:reliability} and Figure~\ref{fig:reliability} report both measures against $p$. Organizational availability falls from 1.000 at $p=0.01$ to 0.919 at $p=0.20$: a certified organization exists for the surviving inventory in 92\% of the probability mass even when one platform in five is expected to fail. The loss is concentrated where a domain loses its last decision cell, the infeasibility case of Proposition~2 rather than a search failure. Expected completion falls from 0.903 to 0.732 when the damaged structure is retained and from 0.819 to 0.687 when rebuilt; rebuilding starts lower because it uses the greedy constructor, 0.06 below the deployed organization at $p=0$. Retention loses 0.171 between $p=0.01$ and 0.20 and rebuilding 0.132, so reconfiguration slows degradation by about a quarter. The two deployed structures degrade within 0.003 of each other: under random platform loss the representation changes what can be certified, not how much is lost.
+
+\subsection{Comparison with recent models}\label{sec:res-external}
+
+Two recent models are compared under a common protocol: both start from a random population, and neither uses the proposed system's repair operator or demand-guided initialisation. PGQ is guided only by the problem's coverage and feasibility evaluation; ALCARO adds two organization-level criteria (collaborative connection degree and invulnerability), computed with the shared $\Psi$/validator. The final score of either method is computed post hoc with the same $\Psi$/validator/assessment.
+
+PGQ re-implements the PGQNSGA-II model of Wang and Cao \cite{wang2024pgqnsga2} on the common instance: its three objectives (overall effectiveness, command-and-control performance and execution performance, mapped to priority-weighted effectiveness and C- and E-dimension coverage), constraint-domination on feasibility violations, random initialisation and published parameters (population 50, 200 generations, crossover 0.9, mutation 0.1). Its quantum/preference operator is defined on a MAV/UAV relation-matrix chromosome with no counterpart here, so the search is a classical NSGA-II with the published objective model. For ALCARO only the abstract is openly available, so we evaluate an abstract-level reconstruction of its three published criteria---mission matching, collaborative connection degree and invulnerability (equal weights; an ARO-style search with 20 rabbits and 120 iterations)---and label the row accordingly.
+
+\input{tables_eswa/tab_external.tex}
+
+Table~\ref{tab:external} reports the comparison on the thirty seeds of the initial main comparison. PGQ reaches 0.873 against 0.891: the proposal is higher by 0.018 (95\% CI [0.012, 0.024]; $p_{\mathrm{Holm}}=4.1\times10^{-6}$; $d_z=1.03$). PGQ is faster (24.9~s against 38.4~s) though it uses four times the evaluations; its validity is 97.8\% (28 of 30 runs valid throughout) against 100\%. ALCARO reaches 0.781 and is valid in 33.3\% of responses: after the platform loss its composition violates platform capacity in every seed; it is an abstract-level reconstruction.
+
+
+
+\section{Discussion and limitations}\label{sec:discussion}
+
+This paper has treated the reconstruction of a mission-critical system-of-systems architecture as a knowledge-based configuration problem and built a system that answers it with evidence. Conceptually the contribution is to make validity a rule-level property: the eight rules of Table~\ref{tab:rules} state what the C2 organization literature leaves implicit when it stops at coverage or at a scalar objective, and they are small enough to be read, edited and audited. Architecturally the contribution is an inference engine whose four answers are semantically distinct: a validated organization with a certificate, a proof of infeasibility with the rule set that certifies it, a construction failure, and a bounded-time unknown. The distinction between a proof and a failed search decides whether a planner may conclude that no valid architecture exists or only that this attempt did not find one.
+
+Empirically, the gain is real but bounded. The system is not a better optimiser than NSGA-II (0.885 against 0.884) and the greedy constructor is within 0.012 at a fraction of the cost; the standalone recent PGQ baseline is lower (0.873). The system's contribution is validity and checkable answers. Over 300 paired runs it certifies every returned organization and reaches 0.882 mean completion against 0.861 for rule-based adaptation, 0.828 for robust design and 0.786 for static design, while robust design is structurally invalid in 15.3\% of responses. Feasibility repair, not the genetic search, carries the advantage; the representation's contribution is structural. The advantage is largest where the deployment budget binds---the margin reaches 0.278---and vanishes when the inventory is exhausted or the link graph is too thin.
+
+Two results delimit the contribution. At task-difficulty and inventory-loss sweeps the system is numerically highest but the paired differences against rule-based adaptation are not significant. The feedback channels and hysteresis produce no measurable completion difference; we retain them because they stabilise behaviour, not for their completion effect. The engine reports the obstruction and rule set that certifies an infeasibility from its root test or an exhausted packing search; it does not compute a minimum conflict set.
+
+\emph{Limitations.} The evaluation is a simulation study and has five main limitations. \emph{Model calibration:} the force roster and command levels follow public composition guidance and the A2C2 setting (Table~\ref{tab:grounding}), but cell indicators, loads, latencies and requirements are scenario parameters rather than estimates from operational data; absolute completion values are properties of this model, while the ordering of mechanisms and the direction of effects transfer. \emph{Response time is modelled:} response times come from a latency model and wall-clock times are the cost of the Python implementation on one machine, so \emph{rapid} is relative to the stated model and budget, not a verified real-time capability. \emph{No human in the loop:} authority, span and coordination load are structural variables, not measured cognitive loads; the A2C2 tradition \cite{orig6,orig7} would test the organizations with decision-makers. \emph{One scenario family:} the carrier strike group is instantiated once, and the scaling study varies cells, missions, interface density and loss but not the organizational domain. \emph{Capability learning is not implemented}. The comparison with general constraint solvers is conceptual rather than numerical, and the certificate renderer has not been evaluated with human decision-makers. PGQ is re-implemented with a classical NSGA-II in place of the authors' quantum/preference operator; ALCARO is an abstract-level reconstruction (full text not open access) whose organization-level criteria are evaluated with the shared $\Psi$/validator; neither row is the authors' original implementation.
+
+
+
+\emph{Implications for practice.} For a planner, the system turns an organizational patch into a candidate architecture readable rule by rule: what changed, which rules it satisfies and, when it cannot be built, which rule blocks it and at which stage. For a developer of expert systems, the design is a template for domains where the validity of a configuration is itself the object of assurance: put the rules in the knowledge base, make the answer carry its evidence, and validate independently of the procedure that constructed it.
+
+\section{Conclusions}\label{sec:conclusion}
+
+We presented a knowledge-based configuration system for mission-critical system-of-systems architectures under element loss. Its knowledge base represents each capability as a cell with five typed port dimensions and encodes eight structural rules; its inference engine composes cells, assigns commanders and packs platforms, and returns one of four answers---a verified architecture with a machine-checkable certificate, a proof of infeasibility carrying the violated rule set, a construction failure, or a bounded-time unknown---never an unverified plan. We proved that the symmetric compatibility condition used in earlier composition models is necessary but not sufficient for interface feasibility, and that structural validity is decidable, so the system's answers are themselves checkable.
+
+On a carrier strike group that loses its air-defence cruiser, the architecture is rebuilt in a median of 28~s with unchanged command depth and span. Over 300 paired runs the system attains 0.882 mission completion against 0.861 for rule-based adaptation, 0.828 for robust design and 0.786 for static design, with a valid architecture in every response, whereas 15.3\% of robust-design responses are structurally invalid. Exact enumeration of all platform-failure scenarios shows that organizational availability stays at 0.919 even when the platform failure rate reaches 0.20 (from 1.000 at 0.01). The contribution is an inference and verification layer: its value lies in the form of the answer and in what the answer lets a planner audit.
+
+Future work has three directions: extending the rule base to coalition and multi-domain settings; comparing the engine with a CP-SAT encoding of the constraints as an independent check; and testing the certificate with human planners, so that what the system says can be checked by the people who must act on it.
+
+\section*{Acknowledgements}
+This work was supported by the National Social Science Foundation of China under Grant 24\&ZD288.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The experimental data and code that support the findings of this study are openly available at \url{https://github.com/ZhifangSun/Resilient-C2-organization-design-under-capability-loss.git}. The repository contains the simulator, the 51-cell capability inventory, the scenario generator, raw per-run records, analysis scripts, the standalone recent-method baselines, the ontology and rule base, and a unit test suite that covers the packing counterexample and span control. The case study is reproduced by \texttt{scripts/dump\_case\_org.py}; the analysis commands in the repository regenerate every table and figure. The public-source extracts and the source-to-parameter mapping of Table~\ref{tab:grounding} are included in the released artifact.
+
+\printcredits
+
+\bibliographystyle{elsarticle-num-names}
+\bibliography{references,references_ress}
+
+\end{document}

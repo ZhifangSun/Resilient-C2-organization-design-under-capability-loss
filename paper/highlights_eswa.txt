@@ -1,0 +1,7 @@
+Highlights
+
+- A knowledge-based system reconfigures mission SoS architectures under element loss.
+- Five typed port dimensions make composition decidable, not merely checkable.
+- The engine returns a certificate or a proof of infeasibility, never a bare plan.
+- Every returned architecture is re-verified against eight independent constraints.
+- On 300 paired runs: 100% valid designs against 84.7% for robust design.

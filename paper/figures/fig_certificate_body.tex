@@ -1,0 +1,23 @@
+\begin{figure*}[!htbp]
+\centering
+\fbox{\begin{minipage}[t]{0.465\textwidth}\scriptsize\ttfamily
+CERTIFICATE SAT-7c2f\qquad query: E2, CG-1 lost\\[2pt]
+verdict\ \ \ \ \ SAT: a valid organization exists\\
+org\ \ \ \ \ \ \ \ \ 15 entities, depth 3, span 5, 41 cells\\
+rules\ \ \ \ \ \ \ C1 pass\ \ C2 pass\ \ C3 pass\ \ C4 pass\\
+\ \ \ \ \ \ \ \ \ \ \ \ C5 pass\ \ C6 pass\ \ C7 pass\ \ C8 pass\\
+validator\ \ \ independently recomputed: PASS\\
+digest\ \ \ \ \ \ 9c2f...\ (SHA-256)
+\end{minipage}}\hfill
+\fbox{\begin{minipage}[t]{0.465\textwidth}\scriptsize\ttfamily
+CERTIFICATE UNSAT-91be\qquad query: ASW, CG-1 lost\\[2pt]
+verdict\ \ \ \ \ UNSAT: no admissible root\\
+obstruction\ \ root test: no authority cell\\
+\ \ \ \ \ \ \ \ \ \ \ \ reaches all cells of Gamma\\
+violated\ \ \ \ C8 link participation; C1 root authority;\\
+\ \ \ \ \ \ \ \ \ \ \ \ C7 ASW domain has no decision cell\\
+consequence\ \ no valid organization exists for Gamma\\
+proof\ \ \ \ \ \ \ the obstruction is independent of construction
+\end{minipage}}
+\caption{Rendering of the two decisive answers. Left: a satisfiable query (the case-study organization after E2). Right: an infeasible query whose root test closes the question. Identifiers and digest values are illustrative; the fields and per-rule verdicts are those produced by the released renderer.}\label{fig:certificate}
+\end{figure*}

@@ -1,25 +1,27 @@
-# -*- coding: utf-8 -*-
-"""Standalone (no-repair, no-validator) PGQNSGA-II model on the shared CSG scenario.
+"""Standalone recent-method baselines on the shared carrier-strike-group scenario.
 
-This is the second attempt at a recent-method comparison.  The first attempt
-(``recent_baselines.py``) shared the proposed system's repair operator, Psi
-generation, validator and demand-guided initialisation with the recent models.
-Here those components are removed from the external method's loop:
+The earlier common-engine comparison (``recent_baselines.py``) shared the
+proposed system's repair operator, Psi generation, validator and demand-guided
+initialisation with the recent models.  This module removes the proposed
+repair, demand-guided initialisation and feasibility machinery from their
+searches:
 
-* random initial population (uniform bits, as the quantum superposition init);
-* three published objectives only: overall effectiveness, C2 performance and
-  execution performance, read from the capability coverage of the mask;
-* constraint-domination on the *problem's* feasibility violations (interface,
-  capacity, coverage) -- no repair operator;
-* no Psi generation and no validator inside the search;
-* the paper's parameter settings: pop 50, 200 generations, pc 0.9, pm 0.1;
-* the knee point of the first Pareto front (minimum normalised Euclidean
-  distance to the ideal point) is the returned architecture.
+* random initial population;
+* no repair operator and no demand-guided initialisation;
+* PGQ: three published objectives only (overall effectiveness, C2 performance,
+  execution performance), read from the coverage of the mask, with
+  constraint-domination on the problem's feasibility violations; no Psi
+  generation and no validator inside the search;
+* ALCARO: abstract-level reconstruction of mission matching, collaborative
+  connection degree and invulnerability, equal weights.  Its two
+  organization-level criteria (cross-platform share and structural redundancy)
+  are read with the shared Psi/validator; that call scores objectives only and
+  does not repair a candidate or enforce feasibility in the search;
+* published parameter settings: PGQ pop 50, 200 generations, pc 0.9, pm 0.1;
+  ALCARO 20 rabbits, 120 iterations.
 
-Only the shared scenario/inventory/missions and the same problem feasibility
-test are shared with the proposal.  The returned mask is evaluated post hoc
-with the same Psi/validator/assessment used for every method, which is the
-common yardstick, not part of the external method.
+Both methods return a composition mask.  The final score is computed post hoc
+with the same Psi/validator/assessment used for every method.
 """
 
 from __future__ import annotations
@@ -226,13 +228,14 @@ class PGQStandalone(_CellMethod):
         return org, rep, comp
 
 class ALCAROStandalone(PGQStandalone):
-    """ALCARO objective/ARO search, standalone (no repair / no validator loop).
+    """ALCARO objective / ARO search, abstract-level reconstruction.
 
     The published paper is not open access.  We use its abstract-level model:
     mission matching + collaborative connection degree + invulnerability,
-    equal weights.  The three terms are read from the shared evaluation model
-    (effectiveness, cross-platform share, structural redundancy); no repair,
-    no validator and no demand-guided initialisation are used inside the search.
+    equal weights.  The latter two are organization-level criteria read with
+    the shared Psi/validator (cross-platform share, structural redundancy);
+    this scores candidates only.  No repair, no demand-guided initialisation
+    and no feasibility-enforcing validator is used in the search.
     """
 
     name = "ALCARO-o"

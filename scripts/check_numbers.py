@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEX = Path(os.environ.get("PAPER_TEX", str(ROOT.parent / "TIV_latex" / "bare_jrnl_new_sample4.tex")))
+TEX = Path(os.environ.get("PAPER_TEX", str(ROOT / "paper" / "cas-dc-sample.tex")))
 SUMMARY = ROOT / "results" / "summary.json"
 
 # numbers that are model or protocol constants rather than measurements

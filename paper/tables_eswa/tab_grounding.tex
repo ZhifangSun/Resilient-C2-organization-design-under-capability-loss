@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\caption{Public-data grounding of the scenario. The middle column gives the published baseline and its source; the right column gives the value instantiated in this study. Entries marked ``scenario'' are calibrated for the study, not taken from operational data.}\label{tab:grounding}
+\centering\footnotesize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}L{.115\textwidth}L{.455\textwidth}L{.39\textwidth}@{}}
+\toprule
+Element & Published baseline (source) & This instance \\
+\midrule
+Strike-group roster & One aircraft carrier; five to seven air- and missile-defence-capable large surface combatants; one carrier air wing; a fast combat support ship or equivalent; submarines as assigned in direct support; packages may be tailored to mission and availability (OPNAVINST 3501.316C, 2017, Encl.~1)~\cite{opnav2017csg} & 15 platforms: 1 CVN; 2 CG and 3 DDG (five large surface combatants); 2 SSN; 1 AOE; 6 aviation squadrons \\
+Air wing & Four strike-fighter squadrons ($\ge$44 aircraft); one AEW squadron (4--5 aircraft); one electronic-warfare squadron (7 aircraft); helicopter squadrons; one COD detachment (ibid.) & Three strike-fighter (VFA), one AEW (VAW), one electronic-warfare (VAQ) and one antisubmarine (VS) squadron; rotary-wing and COD elements omitted in this abstraction \\
+Command levels & Three-level joint/functional/component hierarchy; joint command embarked on the carrier (A2C2 setting)~\cite{orig7,orig6,levchuk2002planning,levchuk2002} & Three levels; root on CVN-1; four functional command entities; ten component entities \\
+Mission domains & Air defence, anti-submarine, strike, ISR and logistics (A2C2-type mission set)~\cite{orig6,orig7,orig2} & ADA, ASW, STK, ISR and LOG; five missions plus a time-sensitive strike \\
+Disturbances & Unpredicted tasks; platform, link and command-node failures (A2C2)~\cite{orig6,orig7} & Priority rise, cruiser loss and new strike; six concurrent disturbance scenarios \\
+Cell inventory & Not published & 51 cells (17 decision, 14 coordination, 20 execution); scenario \\
+Indicators, latencies, requirements & Not published & Calibrated so that a full-strength organization attains 1.00; scenario \\
+Platform failure rate & Not published & $p=0.01$--$0.20$ stress sweep; scenario \\
+\bottomrule
+\end{tabularx}
+\end{table*}

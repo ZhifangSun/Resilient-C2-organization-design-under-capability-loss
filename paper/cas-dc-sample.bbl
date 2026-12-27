@@ -1,0 +1,460 @@
+\begin{thebibliography}{49}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Book
+\bibitem[{Felfernig et~al.(2014)Felfernig, Hotz, Bagley, and
+  Tiihonen}]{felfernig2014}
+\bibinfo{editor}{A.~Felfernig}, \bibinfo{editor}{L.~Hotz},
+  \bibinfo{editor}{C.~Bagley}, \bibinfo{editor}{J.~Tiihonen} (Eds.),
+  \bibinfo{title}{Knowledge-Based Configuration: From Research to Business
+  Cases}, \bibinfo{publisher}{Morgan Kaufmann}, \bibinfo{address}{Waltham, MA},
+  \bibinfo{year}{2014}.
+%Type = Inproceedings
+\bibitem[{Mittal and Frayman(1989)}]{mittal1989}
+\bibinfo{author}{S.~Mittal}, \bibinfo{author}{F.~Frayman},
+\newblock \bibinfo{title}{Towards a generic model of configuration tasks},
+\newblock in: \bibinfo{booktitle}{Proceedings of the Eleventh International
+  Joint Conference on Artificial Intelligence (IJCAI-89)},
+  \bibinfo{year}{1989}, pp. \bibinfo{pages}{1395--1400}.
+%Type = Book
+\bibitem[{Tsang(1993)}]{tsang1993}
+\bibinfo{author}{E.~Tsang}, \bibinfo{title}{Foundations of Constraint
+  Satisfaction}, \bibinfo{publisher}{Academic Press},
+  \bibinfo{address}{London}, \bibinfo{year}{1993}.
+%Type = Incollection
+\bibitem[{Brun et~al.(2009)Brun, Di~Marzo~Serugendo, Gacek, Giese, Kienle,
+  Litoiu, M{\"u}ller, Pezz{\`e}, and Shaw}]{brun2009}
+\bibinfo{author}{Y.~Brun}, \bibinfo{author}{G.~Di~Marzo~Serugendo},
+  \bibinfo{author}{C.~Gacek}, \bibinfo{author}{H.~Giese},
+  \bibinfo{author}{H.~Kienle}, \bibinfo{author}{M.~Litoiu},
+  \bibinfo{author}{H.~M{\"u}ller}, \bibinfo{author}{M.~Pezz{\`e}},
+  \bibinfo{author}{M.~Shaw},
+\newblock \bibinfo{title}{Engineering self-adaptive systems through feedback
+  loops},
+\newblock in: \bibinfo{booktitle}{Software Engineering for Self-Adaptive
+  Systems}, volume \bibinfo{volume}{5525} of \textit{\bibinfo{series}{Lecture
+  Notes in Computer Science}}, \bibinfo{publisher}{Springer},
+  \bibinfo{address}{Berlin, Heidelberg}, \bibinfo{year}{2009}, pp.
+  \bibinfo{pages}{48--70}. \DOIprefix\doi{10.1007/978-3-642-02161-9_3}.
+%Type = Article
+\bibitem[{Oreizy et~al.(1999)Oreizy, Gorlick, Taylor, Heimbigner, Johnson,
+  Medvidovic, Quilici, Rosenblum, and Wolf}]{oreizy1999}
+\bibinfo{author}{P.~Oreizy}, \bibinfo{author}{M.~M. Gorlick},
+  \bibinfo{author}{R.~N. Taylor}, \bibinfo{author}{D.~Heimbigner},
+  \bibinfo{author}{G.~Johnson}, \bibinfo{author}{N.~Medvidovic},
+  \bibinfo{author}{A.~Quilici}, \bibinfo{author}{D.~S. Rosenblum},
+  \bibinfo{author}{A.~L. Wolf},
+\newblock \bibinfo{title}{An architecture-based approach to self-adaptive
+  software},
+\newblock \bibinfo{journal}{IEEE Intelligent Systems} \bibinfo{volume}{14}
+  (\bibinfo{year}{1999}) \bibinfo{pages}{54--62}.
+  \DOIprefix\doi{10.1109/5254.769885}.
+%Type = Article
+\bibitem[{Garlan et~al.(2004)Garlan, Cheng, Huang, Schmerl, and
+  Steenkiste}]{garlan2004}
+\bibinfo{author}{D.~Garlan}, \bibinfo{author}{S.-W. Cheng},
+  \bibinfo{author}{A.-C. Huang}, \bibinfo{author}{B.~Schmerl},
+  \bibinfo{author}{P.~Steenkiste},
+\newblock \bibinfo{title}{Rainbow: Architecture-based self-adaptation with
+  reusable infrastructure},
+\newblock \bibinfo{journal}{Computer} \bibinfo{volume}{37}
+  (\bibinfo{year}{2004}) \bibinfo{pages}{46--54}.
+  \DOIprefix\doi{10.1109/MC.2004.175}.
+%Type = Inproceedings
+\bibitem[{Kramer and Magee(2007)}]{kramer2007}
+\bibinfo{author}{J.~Kramer}, \bibinfo{author}{J.~Magee},
+\newblock \bibinfo{title}{Self-managed systems: An architectural challenge},
+\newblock in: \bibinfo{booktitle}{Future of Software Engineering},
+  \bibinfo{year}{2007}, pp. \bibinfo{pages}{259--268}.
+  \DOIprefix\doi{10.1109/FOSE.2007.19}.
+%Type = Article
+\bibitem[{Blair et~al.(2009)Blair, Bencomo, and France}]{blair2009}
+\bibinfo{author}{G.~Blair}, \bibinfo{author}{N.~Bencomo},
+  \bibinfo{author}{R.~B. France},
+\newblock \bibinfo{title}{{Models@run.time}},
+\newblock \bibinfo{journal}{Computer} \bibinfo{volume}{42}
+  (\bibinfo{year}{2009}) \bibinfo{pages}{22--27}.
+  \DOIprefix\doi{10.1109/MC.2009.326}.
+%Type = Article
+\bibitem[{Vogel and Giese(2014)}]{vogel2014}
+\bibinfo{author}{T.~Vogel}, \bibinfo{author}{H.~Giese},
+\newblock \bibinfo{title}{Model-driven engineering of self-adaptive software
+  with {EUREMA}},
+\newblock \bibinfo{journal}{ACM Transactions on Autonomous and Adaptive
+  Systems} \bibinfo{volume}{8} (\bibinfo{year}{2014})
+  \bibinfo{pages}{18:1--18:33}. \DOIprefix\doi{10.1145/2555612}.
+%Type = Inproceedings
+\bibitem[{Weyns et~al.(2012)Weyns, Iftikhar, Malek, and
+  Andersson}]{weyns2012claims}
+\bibinfo{author}{D.~Weyns}, \bibinfo{author}{M.~U. Iftikhar},
+  \bibinfo{author}{S.~Malek}, \bibinfo{author}{J.~Andersson},
+\newblock \bibinfo{title}{Claims and supporting evidence for self-adaptive
+  systems: A literature study},
+\newblock in: \bibinfo{booktitle}{Proceedings of the International Symposium on
+  Software Engineering for Adaptive and Self-Managing Systems},
+  \bibinfo{year}{2012}, pp. \bibinfo{pages}{89--98}.
+  \DOIprefix\doi{10.1109/SEAMS.2012.6224395}.
+%Type = Incollection
+\bibitem[{Cheng et~al.(2009)Cheng, de~Lemos, Giese, Inverardi, Magee
+  et~al.}]{cheng2009}
+\bibinfo{author}{B.~H.~C. Cheng}, \bibinfo{author}{R.~de~Lemos},
+  \bibinfo{author}{H.~Giese}, \bibinfo{author}{P.~Inverardi},
+  \bibinfo{author}{J.~Magee}, et~al.,
+\newblock \bibinfo{title}{Software engineering for self-adaptive systems: A
+  research roadmap},
+\newblock in: \bibinfo{booktitle}{Software Engineering for Self-Adaptive
+  Systems}, volume \bibinfo{volume}{5525} of \textit{\bibinfo{series}{Lecture
+  Notes in Computer Science}}, \bibinfo{publisher}{Springer},
+  \bibinfo{address}{Berlin, Heidelberg}, \bibinfo{year}{2009}, pp.
+  \bibinfo{pages}{1--26}. \DOIprefix\doi{10.1007/978-3-642-02161-9_1}.
+%Type = Article
+\bibitem[{Salehie and Tahvildari(2009)}]{salehie2009}
+\bibinfo{author}{M.~Salehie}, \bibinfo{author}{L.~Tahvildari},
+\newblock \bibinfo{title}{Self-adaptive software: Landscape and research
+  challenges},
+\newblock \bibinfo{journal}{ACM Transactions on Autonomous and Adaptive
+  Systems} \bibinfo{volume}{4} (\bibinfo{year}{2009})
+  \bibinfo{pages}{14:1--14:42}. \DOIprefix\doi{10.1145/1516533.1516538}.
+%Type = Article
+\bibitem[{Gheibi et~al.(2021)Gheibi, Weyns, and Quin}]{gheibi2021}
+\bibinfo{author}{O.~Gheibi}, \bibinfo{author}{D.~Weyns},
+  \bibinfo{author}{F.~Quin},
+\newblock \bibinfo{title}{Applying machine learning in self-adaptive systems: A
+  systematic literature review},
+\newblock \bibinfo{journal}{ACM Transactions on Autonomous and Adaptive
+  Systems} \bibinfo{volume}{15} (\bibinfo{year}{2021}) \bibinfo{pages}{1--37}.
+  \DOIprefix\doi{10.1145/3469440}.
+%Type = Article
+\bibitem[{Li et~al.(2024)Li, Zhang, Li, Weyns, Jin, and Tei}]{li2024genai}
+\bibinfo{author}{J.~Li}, \bibinfo{author}{M.~Zhang}, \bibinfo{author}{N.~Li},
+  \bibinfo{author}{D.~Weyns}, \bibinfo{author}{Z.~Jin},
+  \bibinfo{author}{K.~Tei},
+\newblock \bibinfo{title}{Generative {AI} for self-adaptive systems: State of
+  the art and research roadmap},
+\newblock \bibinfo{journal}{ACM Transactions on Autonomous and Adaptive
+  Systems} \bibinfo{volume}{19} (\bibinfo{year}{2024}) \bibinfo{pages}{1--60}.
+  \DOIprefix\doi{10.1145/3686803}.
+%Type = Article
+\bibitem[{Masood et~al.(2024)Masood, Zheng, Ahmad, Chai, Shabbir, and
+  Irfan}]{masood2024continual}
+\bibinfo{author}{Z.~Masood}, \bibinfo{author}{J.~Zheng},
+  \bibinfo{author}{I.~Ahmad}, \bibinfo{author}{D.~Chai},
+  \bibinfo{author}{W.~Shabbir}, \bibinfo{author}{M.~Irfan},
+\newblock \bibinfo{title}{A novel continual reinforcement learning-based expert
+  system for self-optimization of soft real-time systems},
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{238} (\bibinfo{year}{2024}) \bibinfo{pages}{122309}.
+  \DOIprefix\doi{10.1016/j.eswa.2023.122309}.
+%Type = Article
+\bibitem[{Tetik et~al.(2024)Tetik, Da{\c{s}}, and
+  Birgoren}]{tetik2024satellite}
+\bibinfo{author}{T.~Tetik}, \bibinfo{author}{G.~S. Da{\c{s}}},
+  \bibinfo{author}{B.~Birgoren},
+\newblock \bibinfo{title}{A multi-objective perspective to satellite design and
+  reliability optimization},
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{246} (\bibinfo{year}{2024}) \bibinfo{pages}{123178}.
+  \DOIprefix\doi{10.1016/j.eswa.2024.123178}.
+%Type = Article
+\bibitem[{Oszczypa{\l}a et~al.(2024)Oszczypa{\l}a, Konwerski,
+  Zi{\'o}{\l}kowski, and Ma{\l}achowski}]{osz2024redundancy}
+\bibinfo{author}{M.~Oszczypa{\l}a}, \bibinfo{author}{J.~Konwerski},
+  \bibinfo{author}{J.~Zi{\'o}{\l}kowski}, \bibinfo{author}{J.~Ma{\l}achowski},
+\newblock \bibinfo{title}{A genetic algorithm and particle swarm optimization
+  for redundancy allocation problem in systems with limited number of
+  non-cooperating repairmen},
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{256} (\bibinfo{year}{2024}) \bibinfo{pages}{124841}.
+  \DOIprefix\doi{10.1016/j.eswa.2024.124841}.
+%Type = Article
+\bibitem[{Brown and Cameron(2024)}]{brown2024assessing}
+\bibinfo{author}{C.~K. Brown}, \bibinfo{author}{B.~G. Cameron},
+\newblock \bibinfo{title}{Assessing changes in reliability methods over time:
+  An unsupervised text mining approach},
+\newblock \bibinfo{journal}{Quality and Reliability Engineering International}
+  \bibinfo{volume}{40} (\bibinfo{year}{2024}) \bibinfo{pages}{3597--3619}.
+  \DOIprefix\doi{10.1002/qre.3596}.
+%Type = Book
+\bibitem[{Hollnagel et~al.(2006)Hollnagel, Woods, and Leveson}]{hollnagel2006}
+\bibinfo{editor}{E.~Hollnagel}, \bibinfo{editor}{D.~D. Woods},
+  \bibinfo{editor}{N.~Leveson} (Eds.), \bibinfo{title}{Resilience Engineering:
+  Concepts and Precepts}, \bibinfo{publisher}{Ashgate},
+  \bibinfo{address}{Aldershot, U.K.}, \bibinfo{year}{2006}.
+%Type = Article
+\bibitem[{Woods(2015)}]{woods2015}
+\bibinfo{author}{D.~D. Woods},
+\newblock \bibinfo{title}{Four concepts for resilience and the implications for
+  the future of resilience engineering},
+\newblock \bibinfo{journal}{Reliability Engineering \& System Safety}
+  \bibinfo{volume}{141} (\bibinfo{year}{2015}) \bibinfo{pages}{5--9}.
+%Type = Article
+\bibitem[{Bruneau et~al.(2003)Bruneau, Chang, Eguchi, Lee, O'Rourke, Reinhorn,
+  Shinozuka, Tierney, Wallace, and von Winterfeldt}]{bruneau2003}
+\bibinfo{author}{M.~Bruneau}, \bibinfo{author}{S.~E. Chang},
+  \bibinfo{author}{R.~T. Eguchi}, \bibinfo{author}{G.~C. Lee},
+  \bibinfo{author}{T.~D. O'Rourke}, \bibinfo{author}{A.~M. Reinhorn},
+  \bibinfo{author}{M.~Shinozuka}, \bibinfo{author}{K.~Tierney},
+  \bibinfo{author}{W.~A. Wallace}, \bibinfo{author}{D.~von Winterfeldt},
+\newblock \bibinfo{title}{A framework to quantitatively assess and enhance the
+  seismic resilience of communities},
+\newblock \bibinfo{journal}{Earthquake Spectra} \bibinfo{volume}{19}
+  (\bibinfo{year}{2003}) \bibinfo{pages}{733--752}.
+%Type = Article
+\bibitem[{Liu et~al.(2024)Liu, Xu, Li, Yang, and Lou}]{liu2024resilience}
+\bibinfo{author}{J.~Liu}, \bibinfo{author}{R.~Xu}, \bibinfo{author}{J.~Li},
+  \bibinfo{author}{K.~Yang}, \bibinfo{author}{Z.~Lou},
+\newblock \bibinfo{title}{Enhancing the resilience of combat system-of-systems
+  under continuous attacks: Novel index and reinforcement learning-based
+  protection optimization},
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{251} (\bibinfo{year}{2024}) \bibinfo{pages}{123912}.
+  \DOIprefix\doi{10.1016/j.eswa.2024.123912}.
+%Type = Article
+\bibitem[{Duan et~al.(2025)Duan, Huang, Deng, Ma, Ni, and
+  Tang}]{duan2025resilience}
+\bibinfo{author}{Y.~Duan}, \bibinfo{author}{J.~Huang},
+  \bibinfo{author}{H.~Deng}, \bibinfo{author}{K.~Ma}, \bibinfo{author}{X.~Ni},
+  \bibinfo{author}{B.~Tang},
+\newblock \bibinfo{title}{Modeling the resilience for high-dimensional
+  interdependence systems under uncertain scenarios},
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{275} (\bibinfo{year}{2025}) \bibinfo{pages}{127075}.
+  \DOIprefix\doi{10.1016/j.eswa.2025.127075}.
+%Type = Article
+\bibitem[{Shen et~al.(2020)Shen, Cassottana, Heinimann, and
+  Tang}]{shen2020resilience}
+\bibinfo{author}{L.~Shen}, \bibinfo{author}{B.~Cassottana},
+  \bibinfo{author}{H.~R. Heinimann}, \bibinfo{author}{L.~C. Tang},
+\newblock \bibinfo{title}{Large-scale systems resilience: A survey and unifying
+  framework},
+\newblock \bibinfo{journal}{Quality and Reliability Engineering International}
+  \bibinfo{volume}{36} (\bibinfo{year}{2020}) \bibinfo{pages}{1386--1401}.
+  \DOIprefix\doi{10.1002/qre.2634}.
+%Type = Book
+\bibitem[{Leveson(2011)}]{leveson2011}
+\bibinfo{author}{N.~G. Leveson}, \bibinfo{title}{Engineering a Safer World:
+  Systems Thinking Applied to Safety}, \bibinfo{publisher}{MIT Press},
+  \bibinfo{address}{Cambridge, MA, USA}, \bibinfo{year}{2011}.
+%Type = Article
+\bibitem[{Mahmoudi et~al.(2022)Mahmoudi, Abbasi, and
+  Deng}]{mahmoudi2022organizational}
+\bibinfo{author}{A.~Mahmoudi}, \bibinfo{author}{M.~Abbasi},
+  \bibinfo{author}{X.~Deng},
+\newblock \bibinfo{title}{A novel project portfolio selection framework towards
+  organizational resilience: {Robust Ordinal Priority Approach}},
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{188} (\bibinfo{year}{2022}) \bibinfo{pages}{116067}.
+  \DOIprefix\doi{10.1016/j.eswa.2021.116067}.
+%Type = Article
+\bibitem[{Ruiz-Rodr{\'i}guez et~al.(2024)Ruiz-Rodr{\'i}guez, Kamel, Hassan, and
+  Due{\~n}as}]{ruiz2024reconfiguration}
+\bibinfo{author}{F.~J. Ruiz-Rodr{\'i}guez}, \bibinfo{author}{S.~Kamel},
+  \bibinfo{author}{M.~H. Hassan}, \bibinfo{author}{J.~A. Due{\~n}as},
+\newblock \bibinfo{title}{Optimal reconfiguration of distribution systems
+  considering reliability: Introducing long-term memory component {AEO}
+  algorithm},
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{249} (\bibinfo{year}{2024}) \bibinfo{pages}{123467}.
+  \DOIprefix\doi{10.1016/j.eswa.2024.123467}.
+%Type = Article
+\bibitem[{Li et~al.(2023)Li, Huang, Zhang, Huang, and Li}]{li2023reliability}
+\bibinfo{author}{Y.~Li}, \bibinfo{author}{H.-Z. Huang},
+  \bibinfo{author}{T.~Zhang}, \bibinfo{author}{S.~Huang},
+  \bibinfo{author}{Y.~Li},
+\newblock \bibinfo{title}{Reliability analysis for command-and-control systems
+  based on edge extension diagram and binary decision diagram},
+\newblock \bibinfo{journal}{Quality and Reliability Engineering International}
+  \bibinfo{volume}{39} (\bibinfo{year}{2023}) \bibinfo{pages}{3316--3334}.
+  \DOIprefix\doi{10.1002/qre.3127}.
+%Type = Article
+\bibitem[{Zhao et~al.(2026)Zhao, Chen, Ru, Tian, and Hu}]{zhao2026resilience}
+\bibinfo{author}{Z.~Zhao}, \bibinfo{author}{S.~Chen}, \bibinfo{author}{L.~Ru},
+  \bibinfo{author}{W.~Tian}, \bibinfo{author}{G.~Hu},
+\newblock \bibinfo{title}{Resilience assessment method for drone swarm command
+  and control system based on multilayer supernetwork model},
+\newblock \bibinfo{journal}{Quality and Reliability Engineering International}
+  \bibinfo{volume}{42} (\bibinfo{year}{2026}) \bibinfo{pages}{3058--3073}.
+  \DOIprefix\doi{10.1002/qre.70243}.
+%Type = Article
+\bibitem[{Gong et~al.(2025)Gong, Hu, Xu, Yang, and Li}]{gong2025mission}
+\bibinfo{author}{F.~Gong}, \bibinfo{author}{G.~Hu}, \bibinfo{author}{W.~Xu},
+  \bibinfo{author}{C.~Yang}, \bibinfo{author}{B.~Li},
+\newblock \bibinfo{title}{Mission reliability modeling and evaluation for
+  high-performance {UAV} swarm with mission reconstruction},
+\newblock \bibinfo{journal}{Quality and Reliability Engineering International}
+  \bibinfo{volume}{41} (\bibinfo{year}{2025}) \bibinfo{pages}{2398--2415}.
+  \DOIprefix\doi{10.1002/qre.3798}.
+%Type = Article
+\bibitem[{Galbraith(1974)}]{galbraith1974}
+\bibinfo{author}{J.~R. Galbraith},
+\newblock \bibinfo{title}{Organization design: An information processing view},
+\newblock \bibinfo{journal}{Interfaces} \bibinfo{volume}{4}
+  (\bibinfo{year}{1974}) \bibinfo{pages}{28--36}.
+  \DOIprefix\doi{10.1287/inte.4.3.28}.
+%Type = Article
+\bibitem[{Burton and Obel(2018)}]{burton2018}
+\bibinfo{author}{R.~M. Burton}, \bibinfo{author}{B.~Obel},
+\newblock \bibinfo{title}{The science of organizational design: Fit between
+  structure and coordination},
+\newblock \bibinfo{journal}{Journal of Organization Design} \bibinfo{volume}{7}
+  (\bibinfo{year}{2018}). \DOIprefix\doi{10.1186/s41469-018-0029-2},
+  \bibinfo{note}{art. no. 5}.
+%Type = Article
+\bibitem[{Parnas(1972)}]{parnas1972}
+\bibinfo{author}{D.~L. Parnas},
+\newblock \bibinfo{title}{On the criteria to be used in decomposing systems
+  into modules},
+\newblock \bibinfo{journal}{Communications of the ACM} \bibinfo{volume}{15}
+  (\bibinfo{year}{1972}) \bibinfo{pages}{1053--1058}.
+  \DOIprefix\doi{10.1145/361598.361623}.
+%Type = Article
+\bibitem[{Sanchez and Mahoney(1996)}]{sanchez1996}
+\bibinfo{author}{R.~Sanchez}, \bibinfo{author}{J.~T. Mahoney},
+\newblock \bibinfo{title}{Modularity, flexibility, and knowledge management in
+  product and organization design},
+\newblock \bibinfo{journal}{Strategic Management Journal} \bibinfo{volume}{17}
+  (\bibinfo{year}{1996}) \bibinfo{pages}{63--76}.
+  \DOIprefix\doi{10.1002/smj.4250171107}.
+%Type = Incollection
+\bibitem[{Baldwin and Clark(2006)}]{baldwin2006}
+\bibinfo{author}{C.~Y. Baldwin}, \bibinfo{author}{K.~B. Clark},
+\newblock \bibinfo{title}{Modularity in the design of complex engineering
+  systems},
+\newblock in: \bibinfo{editor}{D.~Braha}, \bibinfo{editor}{A.~A. Minai},
+  \bibinfo{editor}{Y.~Bar-Yam} (Eds.), \bibinfo{booktitle}{Complex Engineered
+  Systems}, Understanding Complex Systems, \bibinfo{publisher}{Springer},
+  \bibinfo{address}{Berlin, Heidelberg}, \bibinfo{year}{2006}, pp.
+  \bibinfo{pages}{175--205}. \DOIprefix\doi{10.1007/3-540-32834-3_9}.
+%Type = Inproceedings
+\bibitem[{Hocevar(2000)}]{orig7}
+\bibinfo{author}{S.~P. Hocevar},
+\newblock \bibinfo{title}{Autonomous vs. interdependent structures: Impact on
+  unpredicted tasks in a simulated joint task force mission},
+\newblock in: \bibinfo{booktitle}{Proceedings of the Command and Control
+  Research and Technology Symposium}, \bibinfo{address}{Monterey, CA, USA},
+  \bibinfo{year}{2000}.
+%Type = Masterthesis
+\bibitem[{Clark(2002)}]{orig6}
+\bibinfo{author}{F.~J. Clark}, \bibinfo{title}{Scenario Design: Adaptive
+  Architecture for Command and Control Experiment Eight}, Master's thesis,
+  Naval Postgraduate School, \bibinfo{address}{Monterey, CA, USA},
+  \bibinfo{year}{2002}. \URLprefix \url{https://hdl.handle.net/10945/5920}.
+%Type = Inproceedings
+\bibitem[{Peng et~al.(2006)Peng, Yang, Liu, and Huang}]{orig2}
+\bibinfo{author}{X.~Peng}, \bibinfo{author}{D.~Yang}, \bibinfo{author}{Z.~Liu},
+  \bibinfo{author}{J.~Huang},
+\newblock \bibinfo{title}{A systematic methodology for measuring and designing
+  {C2} organization},
+\newblock in: \bibinfo{booktitle}{2006 3rd International IEEE Conference
+  Intelligent Systems}, \bibinfo{year}{2006}, pp. \bibinfo{pages}{317--319}.
+  \DOIprefix\doi{10.1109/IS.2006.348438}.
+%Type = Article
+\bibitem[{Levchuk et~al.(2002{\natexlab{a}})Levchuk, Levchuk, Luo, Pattipati,
+  and Kleinman}]{levchuk2002planning}
+\bibinfo{author}{G.~M. Levchuk}, \bibinfo{author}{Y.~N. Levchuk},
+  \bibinfo{author}{J.~Luo}, \bibinfo{author}{K.~R. Pattipati},
+  \bibinfo{author}{D.~L. Kleinman},
+\newblock \bibinfo{title}{Normative design of organizations---part {I}: Mission
+  planning},
+\newblock \bibinfo{journal}{IEEE Transactions on Systems, Man, and
+  Cybernetics---Part A: Systems and Humans} \bibinfo{volume}{32}
+  (\bibinfo{year}{2002}{\natexlab{a}}) \bibinfo{pages}{346--359}.
+  \DOIprefix\doi{10.1109/TSMCA.2002.802819}.
+%Type = Article
+\bibitem[{Levchuk et~al.(2002{\natexlab{b}})Levchuk, Levchuk, Luo, Pattipati,
+  and Kleinman}]{levchuk2002}
+\bibinfo{author}{G.~M. Levchuk}, \bibinfo{author}{Y.~N. Levchuk},
+  \bibinfo{author}{J.~Luo}, \bibinfo{author}{K.~R. Pattipati},
+  \bibinfo{author}{D.~L. Kleinman},
+\newblock \bibinfo{title}{Normative design of organizations---part {II}:
+  Organizational structure},
+\newblock \bibinfo{journal}{IEEE Transactions on Systems, Man, and
+  Cybernetics---Part A: Systems and Humans} \bibinfo{volume}{32}
+  (\bibinfo{year}{2002}{\natexlab{b}}) \bibinfo{pages}{360--375}.
+  \DOIprefix\doi{10.1109/TSMCA.2002.802820}.
+%Type = Misc
+\bibitem[{Xiu et~al.(2008)Xiu, Li, Zhang, Liu, and Huang}]{orig4}
+\bibinfo{author}{B.~Xiu}, \bibinfo{author}{B.~Li}, \bibinfo{author}{W.~Zhang},
+  \bibinfo{author}{Z.~Liu}, \bibinfo{author}{J.~Huang}, \bibinfo{title}{Robust
+  design of {C2} organizational structure}, \bibinfo{howpublished}{Sciencepaper
+  Online}, \bibinfo{year}{2008}. \URLprefix
+  \url{https://www.paper.edu.cn/releasepaper/content/200804-313}.
+  \DOIprefix\doi{10.12383/SciencepaperOnline.200804.0313}.
+%Type = Inproceedings
+\bibitem[{Sun et~al.(2021)Sun, Mao, Huang, and Mao}]{sun2021infostructure}
+\bibinfo{author}{Y.~Sun}, \bibinfo{author}{S.~Mao}, \bibinfo{author}{S.~Huang},
+  \bibinfo{author}{X.~Mao},
+\newblock \bibinfo{title}{Design method of information structure of
+  task-oriented command and control organization},
+\newblock in: \bibinfo{booktitle}{2021 International Conference on Intelligent
+  Computing, Automation and Applications (ICAA)}, \bibinfo{year}{2021}, pp.
+  \bibinfo{pages}{844--849}. \DOIprefix\doi{10.1109/ICAA53760.2021.00154}.
+%Type = Article
+\bibitem[{Gao et~al.(2022)Gao, Chen, Jiang, Xiang, Chen, and
+  Wang}]{gao2022hierarchy}
+\bibinfo{author}{X.~Gao}, \bibinfo{author}{B.~Chen},
+  \bibinfo{author}{P.~Jiang}, \bibinfo{author}{Z.~Xiang},
+  \bibinfo{author}{Y.~Chen}, \bibinfo{author}{Y.~Wang},
+\newblock \bibinfo{title}{Hierarchy-entropy based method for command and
+  control networks reconfiguration},
+\newblock \bibinfo{journal}{The Journal of Supercomputing} \bibinfo{volume}{78}
+  (\bibinfo{year}{2022}) \bibinfo{pages}{15229--15249}.
+  \DOIprefix\doi{10.1007/s11227-022-04445-z}.
+%Type = Article
+\bibitem[{Wang and Cao(2024)}]{wang2024pgqnsga2}
+\bibinfo{author}{X.~Wang}, \bibinfo{author}{Y.~Cao},
+\newblock \bibinfo{title}{An optimization method for manned/unmanned aerial
+  vehicle collaborative operation system architecture based on {PGQNSGA-II}},
+\newblock \bibinfo{journal}{Aerospace} \bibinfo{volume}{11}
+  (\bibinfo{year}{2024}) \bibinfo{pages}{1003}.
+  \DOIprefix\doi{10.3390/aerospace11121003}.
+%Type = Article
+\bibitem[{Wang et~al.(2025)Wang, Zhang, and Pan}]{wang2025alcaro}
+\bibinfo{author}{J.-w. Wang}, \bibinfo{author}{Q.~Zhang},
+  \bibinfo{author}{C.-s. Pan},
+\newblock \bibinfo{title}{Optimization method of {C2} system architecture based
+  on {ALCARO}},
+\newblock \bibinfo{journal}{The Journal of Supercomputing} \bibinfo{volume}{81}
+  (\bibinfo{year}{2025}) \bibinfo{pages}{330}.
+  \DOIprefix\doi{10.1007/s11227-024-06768-5}.
+%Type = Article
+\bibitem[{Amorim et~al.(2023)Amorim, Rocha, Minardi, Alves, de~Freitas, Castro,
+  Amrani, Ortiz, Schobbens, and Perrouin}]{amorim2023agility}
+\bibinfo{author}{J.~C. Amorim}, \bibinfo{author}{E.~L. Rocha},
+  \bibinfo{author}{L.~Minardi}, \bibinfo{author}{V.~Alves},
+  \bibinfo{author}{E.~P. de~Freitas}, \bibinfo{author}{T.~Castro},
+  \bibinfo{author}{M.~Amrani}, \bibinfo{author}{J.~Ortiz},
+  \bibinfo{author}{P.-Y. Schobbens}, \bibinfo{author}{G.~Perrouin},
+\newblock \bibinfo{title}{Providing command and control agility: A software
+  product line approach},
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{216} (\bibinfo{year}{2023}) \bibinfo{pages}{119473}.
+  \DOIprefix\doi{10.1016/j.eswa.2022.119473}.
+%Type = Misc
+\bibitem[{DARPA(2017)}]{darpa2017}
+\bibinfo{author}{DARPA}, \bibinfo{title}{Strategic technology office outlines
+  vision for ``mosaic warfare''}, \bibinfo{year}{2017}. \URLprefix
+  \url{https://www.darpa.mil/news/2017/sto-mosaic-warfare}.
+%Type = Techreport
+\bibitem[{DoD(2022)}]{dod2022}
+\bibinfo{author}{DoD}, \bibinfo{title}{Summary of the Joint All-Domain Command
+  and Control ({JADC2}) Strategy}, \bibinfo{type}{Technical Report}, U.S.
+  Department of Defense, \bibinfo{year}{2022}.
+%Type = Techreport
+\bibitem[{{Chief of Naval Operations}(2017)}]{opnav2017csg}
+\bibinfo{author}{{Chief of Naval Operations}}, \bibinfo{title}{Force
+  Composition of Afloat Navy and Naval Groups}, \bibinfo{type}{OPNAV
+  Instruction 3501.316C}, Department of the Navy, \bibinfo{address}{Washington,
+  DC}, \bibinfo{year}{2017}.
+
+\end{thebibliography}

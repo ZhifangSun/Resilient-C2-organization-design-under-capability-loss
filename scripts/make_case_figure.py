@@ -17,9 +17,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TIV = ROOT.parent / "TIV_latex"
 CSV = ROOT / "results" / "case_organization.csv"
-OUT = TIV / "figures" / "fig_case_tree.tex"
+OUT = ROOT / "paper" / "figures" / "fig_case_tree.tex"
 
 BEFORE_STAGE, AFTER_STAGE = 1, 2
 LOST = "CG-1"

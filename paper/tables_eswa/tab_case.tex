@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\caption{Case study: scenario parameters and structural indicators at each event (seed 0). The organization is returned by the inference engine; the validator recomputes C1--C8 from the tuple.}\label{tab:case}
+\centering\footnotesize\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\columnwidth}{@{}L{.21\columnwidth}Y@{}}
+\toprule
+Platforms & 15 \\
+Capability cells & 51 (17 decision, 14 coordination, 20 execution) \\
+Capacity & 58 load units against 59.5 units of cells (C6 binds) \\
+Missions & five initial missions, plus a time-sensitive strike at $t=73.3$ \\
+Events & E1 $t=21$ (priority rise); E2 $t=47.2$ (loss of CG-1); E3 $t=73.3$ (strike) \\
+\bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Stage & Entities & Depth & Span & Cells & Redundancy & Latency (ms) \\
+\midrule
+initial (0) & 15 & 3 & 5 & 39 & 0.95 & 88.6 \\
+E1 (21)     & 15 & 3 & 5 & 39 & 0.95 & 88.6 \\
+E2 (47.2)   & 15 & 3 & 5 & 41 & 0.99 & 70.7 \\
+E3 (73.3)   & 15 & 3 & 5 & 41 & 0.99 & 70.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
