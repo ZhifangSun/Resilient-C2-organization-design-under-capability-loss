@@ -104,7 +104,7 @@ The three experiments added in revision are driven separately:
 python scripts/run_reliability.py                   # Table 27, Figure 8 (about 8 min)
 python scripts/run_external.py ND                   # Levchuk-style baseline, 30 seeds (1 min)
 python scripts/run_pm_slice.py 0 30                 # Peng-style baseline, 30 seeds (15 min)
-python scripts/build_external_table.py              # external table from ND, PM and standalone PGQ/ALCARO
+python scripts/build_external_table.py              # Table 8 from the standalone PGQ run
 python scripts/run_standalone_pgq.py                # standalone PGQNSGA-II, 30 seeds (about 2 min on 8 workers)
 python scripts/run_standalone_alcaro.py             # abstract-level ALCARO reconstruction, 30 seeds
 python scripts/run_recent_external.py              # superseded common-engine objective ablation
@@ -112,16 +112,17 @@ python scripts/make_main_tables_300.py              # Tables 13 and 14 from main
 python scripts/analyze_300.py                       # the 300-seed comparison, same records
 ```
 
-The external comparison in Table 8 covers only the two standalone recent methods (PGQ,
-ALCARO) and the proposed/static reference, on the same thirty seeds. ND and PM are NOT
-included in the numerical comparison: our implementations of both share the proposed
-engine and validator, so they are cited as literature context only. PGQ is a standalone
-re-implementation of the PGQNSGA-II objective model and published parameters (no proposed
-system's repair, demand-guided initialisation, generator or validator inside its search);
-ALCARO is an abstract-level reconstruction because its full text is not open access. See
-reference_data/standalone_method_baselines.md and reference_data/recent_method_baselines.md
-(the superseded common-engine ablation). The scenario's public-data grounding is documented
-in reference_data/public_data_grounding.md.
+Table 8 compares the proposed system with the standalone PGQNSGA-II model only (plus the
+proposed/static reference), on the same thirty seeds. ND and PM are NOT included in the
+numerical comparison: our implementations of both share the proposed engine and validator,
+so they are cited as literature context only. PGQ is a standalone re-implementation of the
+PGQNSGA-II objective model and published parameters (no proposed system's repair,
+demand-guided initialisation, generator or validator inside its search). ALCARO is also
+excluded: its collaborative-connection and invulnerability criteria are organization-level
+quantities that need the proposed Psi/validator to evaluate, so it is discussed as related
+work only. See reference_data/standalone_method_baselines.md and
+reference_data/recent_method_baselines.md (the superseded common-engine ablation). The
+scenario's public-data grounding is documented in reference_data/public_data_grounding.md.
 
 ## Data dictionary
 
