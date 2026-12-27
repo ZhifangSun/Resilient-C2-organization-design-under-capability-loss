@@ -112,15 +112,16 @@ python scripts/make_main_tables_300.py              # Tables 13 and 14 from main
 python scripts/analyze_300.py                       # the 300-seed comparison, same records
 ```
 
-The external comparison (ND, PM, PGQ, ALCARO) is run on the thirty seeds that the first
-version of the main comparison used. In the version used for Table 8, PGQ is a standalone
+The external comparison in Table 8 covers only the two standalone recent methods (PGQ,
+ALCARO) and the proposed/static reference, on the same thirty seeds. ND and PM are NOT
+included in the numerical comparison: our implementations of both share the proposed
+engine and validator, so they are cited as literature context only. PGQ is a standalone
 re-implementation of the PGQNSGA-II objective model and published parameters (no proposed
-system's repair, demand-guided initialisation, generator or validator inside its search),
-and ALCARO is an abstract-level reconstruction because its full text is not open access.
-ND and PM are literature-derived objective models evaluated inside the common engine (not
-original-method reproductions). See reference_data/standalone_method_baselines.md and
-reference_data/recent_method_baselines.md (the superseded common-engine ablation). The
-scenario's public-data grounding is documented in reference_data/public_data_grounding.md.
+system's repair, demand-guided initialisation, generator or validator inside its search);
+ALCARO is an abstract-level reconstruction because its full text is not open access. See
+reference_data/standalone_method_baselines.md and reference_data/recent_method_baselines.md
+(the superseded common-engine ablation). The scenario's public-data grounding is documented
+in reference_data/public_data_grounding.md.
 
 ## Data dictionary
 

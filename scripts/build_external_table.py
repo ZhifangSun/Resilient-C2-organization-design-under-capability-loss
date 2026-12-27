@@ -27,8 +27,7 @@ from c2sim import stats      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = list(range(30))
-FILES = {"ND": "external_ND", "PM": "external_PM",
-         "PGQ": "standalone_PGQo", "ALCARO": "standalone_ALCAROo"}
+FILES = {"PGQ": "standalone_PGQo", "ALCARO": "standalone_ALCAROo"}
 METHODS = list(FILES)
 
 
@@ -64,7 +63,7 @@ for m in METHODS:
 
 lines = [
     r"\begin{table}[!htbp]",
-    r"\caption{External-method comparison on the same public-data-grounded scenario, inventory and paired seeds (30 seeds); $\Delta$ is against the proposal. ND: normative design; PM: measurement-driven design (common-engine objective models); PGQ: standalone PGQNSGA-II model; ALCARO: abstract-level reconstruction (full text unavailable). Outputs are scored post hoc with the same $\Psi$/validator/assessment.}",
+    r"\caption{Comparison with two recent models run standalone on the same public-data-grounded scenario, inventory and paired seeds (30 seeds); $\Delta$ is against the proposal. PGQ: standalone PGQNSGA-II model; ALCARO: abstract-level reconstruction (full text unavailable). Outputs are scored post hoc with the same $\Psi$/validator/assessment.}",
     r"\label{tab:external}",
     r"\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.10}",
     r"\begin{tabular}{@{}lcccc@{}}",

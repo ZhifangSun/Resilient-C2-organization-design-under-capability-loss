@@ -38,7 +38,7 @@ chosen with the result.
 - Search budget: 50 × 200 = 10,000 evaluations per solve; four stages = 40,200
   per run.
 - 30 paired seeds: completion 0.873 (proposed 0.891); paired difference +0.018
-  (95% CI [0.012, 0.024], p_Holm = 8.2e-6, d_z = 1.03); validity 97.8% (28/30
+  (95% CI [0.012, 0.024], p_Holm = 4.1e-6 over the two comparisons, d_z = 1.03); validity 97.8% (28/30
   runs valid at every stage); wall clock 24.9 s (proposed 38.4 s).
 
 ## ALCARO (abstract-level reconstruction — indicative only)
@@ -75,6 +75,8 @@ This is still a *re-implementation*, not the authors' code. For PGQ the
 objective model and published parameter settings are implemented, but the
 quantum/preference operator is not; for ALCARO only an abstract-level
 reconstruction was possible. Neither row should be read as the original
-authors' reported performance. ND and PM remain literature-derived objective
-models evaluated inside the common engine (see `recent_method_baselines.md`),
-not original-method reproductions either.
+authors' reported performance. ND and PM are **not** included in the numerical
+comparison: our implementations of both share the proposed engine and validator,
+so under the same standalone requirement they are not eligible; they are cited as
+literature context only. Their earlier same-engine numbers remain only as an
+internal objective ablation in `recent_method_baselines.md`.
